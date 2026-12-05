@@ -1,0 +1,221 @@
+# Focus Desk: Product Requirements Document
+
+| | |
+| --- | --- |
+| **Product** | Focus Desk, a pomodoro timer and planner (installable web app) |
+| **Status** | v3.1 shipped. This document describes the current product and what comes next. |
+| **Platforms** | Any modern browser. Installable as a PWA on Android, iOS/iPadOS, Windows, macOS and ChromeOS. |
+
+---
+
+## 1. Summary
+
+Focus Desk is a calm, single-purpose productivity app. It connects a **pomodoro timer** to a **plan**: what to work on
+today, this week and across a longer learning path. The user opens the app, sees today's tasks, taps one and starts
+focusing. Every finished session is recorded against that task, so daily lists, weekly progress and streaks update without
+any extra bookkeeping.
+
+The product is private by design: no accounts, no servers, no tracking. All data lives on the user's device.
+
+## 2. Problem
+
+People who use timers to focus face a gap between *planning* and *doing*:
+
+- **Timers don't know the plan.** Standalone pomodoro apps count minutes but don't know what the minutes were for. Progress is invisible.
+- **Planners don't start the work.** To-do and study apps list tasks but don't help the user begin one, and staying on track takes manual updating.
+- **Busy tools add friction.** Dense dashboards, notification badges and feature-heavy UIs work against concentration, especially for people who are easily distracted.
+- **Long-term goals are hard to pace.** Learners on multi-month goals (a course load, a certification, a portfolio) struggle to turn them into a daily rhythm.
+- **Privacy and lock-in.** Many productivity apps need an account and keep personal data on their servers.
+
+## 3. Goals and non-goals
+
+**Goals**
+1. Get the user from opening the app to a running focus session in **two taps**.
+2. Make progress **automatic**: completing sessions updates tasks, days, weeks and streaks.
+3. Turn a long-term plan into a **sustainable daily rhythm** of a few sessions per day.
+4. Keep the interface **calm, legible and symmetrical**, with one clear primary action per screen.
+5. Work **offline and installed** on phones and desktops, with **no account**.
+
+**Non-goals (for now)**
+- Team or shared workspaces, social features or leaderboards.
+- Cloud sync across devices. Moving data between devices is done with backup and restore.
+- Full project management: subtasks, dependencies, deadlines and assignees.
+- Calendar integration.
+- Gamification beyond simple streaks.
+
+## 4. Target users
+
+| Persona | Need | How Focus Desk helps |
+| --- | --- | --- |
+| **The self-directed learner**: working through online courses alongside a job | A daily study rhythm and visible progress across several courses | Course list with links, a priority order and a progress slider for each course; tasks linked to courses; weekly ring gauge |
+| **The easily distracted professional** | Fewer decisions and fewer visual triggers while working | One primary action per screen, a large timer and a quiet palette; tasks hide while focusing |
+| **The student** | Short, repeatable study blocks and a sense of momentum | Pomodoro cycles, day streaks, and a calendar of full and partial days |
+| **The privacy-conscious user** | Productivity tooling without accounts or tracking | Local-only storage, no sign-up, works offline |
+
+## 5. Product principles
+
+1. **Start, don't plan.** The timer is the home screen; planning supports it.
+2. **One primary action per screen.** Everything else is secondary and visually quieter.
+3. **Progress is a by-product.** The user never has to log anything by hand to see where they stand.
+4. **Forgiving, not punishing.** Missing a day resets a streak, but nothing nags. Plans can be edited for today only without changing the template.
+5. **Calm by default.** Warm neutral colours, generous spacing, no badges and no red alerts.
+6. **The user owns the data.** Local storage, plain-JSON backups, no lock-in.
+
+## 6. Scope and requirements
+
+Priority: **P0** = needed for the core experience · **P1** = important · **P2** = nice to have. Status: ✅ shipped · 🔜 planned.
+
+### 6.1 Timer (Today)
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| T1 | Focus, Short break and Long break modes, with adjustable lengths (default 25 / 5 / 15 min) | P0 | ✅ |
+| T2 | Start/pause, reset and skip controls; pause responds on the first tap | P0 | ✅ |
+| T3 | Timer counts from a saved end time, so it stays correct across tab switches, sleep and reloads | P0 | ✅ |
+| T4 | Cycle indicator showing progress toward the long break | P1 | ✅ |
+| T5 | A task can be chosen as the session's focus; finished sessions are credited to it | P0 | ✅ |
+| T6 | Sound at the end of a session; system notification in the installed app | P1 | ✅ |
+| T7 | While focusing, the task list is hidden without shifting the layout | P1 | ✅ |
+| T8 | Light ambient animation (corgi) that runs with the timer | P2 | ✅ |
+
+### 6.2 Tasks and plan
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| P1 | Today's list is built from the template, repeating tasks, one-off tasks and today-only edits | P0 | ✅ |
+| P2 | Each task has a name, start time, number of sessions, category and optional link | P0 | ✅ |
+| P3 | Add a task as "Own task" or "From a course"; choosing a course fills in its name, link and category | P1 | ✅ |
+| P4 | Edit or delete a task for one day only, with undo | P1 | ✅ |
+| P5 | Week view of the plan; roadmap view of phases when the template is on | P1 | ✅ |
+| P6 | Duration estimate including breaks ("1 h 40 m of focus left") | P2 | ✅ |
+| P7 | Nothing is scheduled before the plan start date | P0 | ✅ |
+
+### 6.3 Progress
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| G1 | Weekly ring gauge: sessions done out of sessions planned, with a plain-language summary | P0 | ✅ |
+| G2 | Day streak, best streak and number of completed days | P1 | ✅ |
+| G3 | Month calendar with full and partial markers; selecting a day shows and edits its tasks | P1 | ✅ |
+| G4 | Course tracker: drag (or arrow keys) to set priority, slider for % complete, edit button | P1 | ✅ |
+| G5 | Course progress is set by hand, independent of sessions logged | P1 | ✅ |
+
+### 6.4 Learn
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| L1 | Course list with links; add, edit and remove the user's own courses; edit template courses | P1 | ✅ |
+| L2 | Portfolio project briefs shown when the template is on | P2 | ✅ |
+
+### 6.5 Setup, settings and data
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| S1 | First-run setup: choose **Start blank** or the **8-week sample plan** (placeholder courses, tasks and projects), then set the start date and weekday/weekend start times | P0 | ✅ |
+| S2 | Settings save as soon as they change, with visible confirmation | P0 | ✅ |
+| S3 | Template can be turned on or off later without losing the user's own tasks and courses | P1 | ✅ |
+| S4 | Backup: download to a file, restore from a file, and copy/paste as text | P0 | ✅ |
+| S5 | Older saved data is upgraded automatically on load | P0 | ✅ |
+
+### 6.6 Installable app (PWA)
+
+| ID | Requirement | Priority | Status |
+| --- | --- | --- | --- |
+| W1 | Web app manifest, standard and maskable icons, standalone display | P0 | ✅ |
+| W2 | Service worker: app works fully offline after the first visit; updates arrive on next launch | P0 | ✅ |
+| W3 | In-app Install button where the browser supports it; Add to Home Screen instructions on iOS | P1 | ✅ |
+| W4 | Opt-in notifications at the end of each session or break | P1 | ✅ |
+
+## 7. Key user flows
+
+**First run**
+1. Open the link → welcome sheet.
+2. Choose *Start blank* or *Sample plan* → pick a start date and daily start times → **Get started**.
+3. The Today screen shows the timer and, if a plan is chosen, today's tasks.
+
+**A focus session**
+1. Today → tap a task (it becomes the session's focus) → **Play**.
+2. The timer runs and tasks are hidden. At zero: a sound, a notification in the installed app, and the session is logged.
+3. The task's session dots fill in. The app moves to a break; after four sessions, a long break.
+
+**Adjusting today**
+1. Tap the pencil on a task → change the time, duration or name (today only) or delete it (with undo).
+2. **+ Add** → "Own task", or "From a course" with the details filled in automatically.
+
+**Reviewing progress**
+1. Progress → weekly ring and streaks at a glance.
+2. Tap a calendar day → see that day's tasks and add to them.
+3. Drag courses to reorder priorities; slide to update % complete.
+
+**Moving to a new device**
+1. Settings → **Download backup file** on the old device.
+2. Open the app on the new device → Settings → **Restore from file**.
+
+## 8. Data model (local)
+
+All state is one JSON object in `localStorage` (`focusdesk.v1`). Main fields:
+
+| Field | Meaning |
+| --- | --- |
+| `start`, `wkt`, `wet` | Plan start date; weekday and weekend start times |
+| `set` | Timer lengths in minutes `{f, s, l}` |
+| `tpl` | Whether the built-in template is on |
+| `done`, `tp` | Sessions completed per day and per task |
+| `log` | Focus sessions logged per day |
+| `ct`, `rt` | One-off and repeating tasks the user added |
+| `ov` | Today-only edits and hides, keyed by date and task |
+| `cc`, `cov`, `cpr`, `co` | User courses, edits to template courses, course % complete, course order |
+| `notif` | Notification opt-in |
+
+The template plan is static data in the app. Each day's list is computed, never stored.
+
+## 9. Non-functional requirements
+
+Performance and accessibility figures below are targets, not audited results.
+
+| Area | Requirement |
+| --- | --- |
+| **Privacy** | No accounts, no backend, no analytics. Only the font and animation library are fetched from public CDNs, and both are cached. |
+| **Offline** | Every feature works without a connection after the first load. |
+| **Performance** | One HTML file of about 200 KB with no framework. Interactive in under 1 s on a mid-range phone after the first load. |
+| **Accessibility** | Semantic HTML and labelled controls; keyboard reordering for the course list; visible focus rings; text contrast at WCAG AA. |
+| **Responsive** | Designed for 375 px phones and up to wide desktops, with no horizontal scrolling. Bottom tab bar on phones. |
+| **Resilience** | Corrupt or partial saved data is repaired on load. A failed restore leaves current data untouched. |
+| **Maintainability** | One source file; every change is a scripted, asserted patch; builds are reproducible with Python. |
+
+## 10. Success measures
+
+Because the app collects no data, success is judged by what the user sees on their own device and by qualitative feedback,
+not by telemetry:
+
+- **Time to first focus:** under 10 seconds from opening the app to a running timer.
+- **Plan adherence:** the share of planned weekly sessions completed (shown in the app's own ring gauge).
+- **Retention proxy:** streak length and completed days over 4 weeks of use.
+- **Install rate:** share of returning users who install the app (from GitHub feedback and issues).
+- **Qualitative:** users describe the app as "calm", "simple" and "easy to start".
+
+## 11. Risks and mitigations
+
+| Risk | Mitigation |
+| --- | --- |
+| Browser storage is cleared, so data is lost | Prominent backup to file; future: a reminder to back up |
+| iOS pauses background web apps, so notifications arrive late | Timer stays accurate from saved end times; documented in the README; future: scheduled notifications where supported |
+| A sample plan doesn't match the user's goal | Placeholders are clearly labelled and fully editable; blank start is offered at first run; the template can be switched off at any time |
+| Service worker serves a stale version | The page is fetched network-first; the cache name changes with every build |
+| A single large source file gets hard to change | Scripted patches with asserted replacements; possible later split into modules |
+
+## 12. Roadmap
+
+| Next | Later | Exploring |
+| --- | --- | --- |
+| Custom templates: build your own multi-week plan, and import or export it | Optional encrypted sync (bring your own storage) | Ambient sounds while focusing |
+| Weekly review screen (what went well, what to carry over) | Focus statistics by category and course | Calendar (ICS) export of the plan |
+| Backup reminder after N days | Light/dark theme | Home-screen widget / shortcuts |
+| Localisation of dates and copy | Shareable read-only progress card | |
+
+## 13. Open questions
+
+1. Should custom templates be shareable as files, so people can swap study plans?
+2. Is a dark theme worth the extra design work, given the warm, calm visual identity?
+3. Should streaks allow a "rest day" so one missed day doesn't reset them?
+4. What is the right default for daily session count in a blank plan?

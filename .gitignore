@@ -1,0 +1,8 @@
+.claude/
+history/
+__pycache__/
+*.pyc
+Corgi.png
+plan/personal.js
+/index.html
+tools/patches/
