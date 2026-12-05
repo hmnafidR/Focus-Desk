@@ -25,7 +25,11 @@
    COLOUR peach cream ground, white cards, coral #ff4d2d accent, peach #f8d4b0 support, near-black #080910 tiles
    TYPE Plus Jakarta Sans throughout, 800 for figures and titles
    LAYOUT desktop: sticky top bar with tabs, one view at a time; phone: bottom tab bar like a native app */
-:root{color-scheme:light dark;--bg:light-dark(#fdf4eb,#15110e);--card:light-dark(#ffffff,#211b17);--ink:light-dark(#080910,#fdf4eb);--mute:light-dark(#6f6a6b,#b1aaaa);--soft:light-dark(#fbe9d8,#3a2c22);--peach:light-dark(#f8d4b0,#6b4a33);--coral:#ff4d2d;--line:light-dark(#efe6dc,#352c26);--tile:light-dark(#080910,#fdf4eb);--tileink:light-dark(#ffffff,#080910);--bar:light-dark(#fdf4eb,#15110e)}
+:root{color-scheme:light dark;--bg:#fdf4eb;--card:#ffffff;--ink:#080910;--mute:#6f6a6b;--soft:#fbe9d8;--peach:#f8d4b0;--coral:#ff4d2d;--line:#efe6dc;--tile:#080910;--tileink:#ffffff;--bar:#fdf4eb}
+/* older Safari (before 17.5) has no light-dark(): plain values, dark by media query or setting */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15110e;--card:#211b17;--ink:#fdf4eb;--mute:#b1aaaa;--soft:#3a2c22;--peach:#6b4a33;--line:#352c26;--tile:#fdf4eb;--tileink:#080910;--bar:#15110e}}
+:root[data-theme=dark]{--bg:#15110e;--card:#211b17;--ink:#fdf4eb;--mute:#b1aaaa;--soft:#3a2c22;--peach:#6b4a33;--line:#352c26;--tile:#fdf4eb;--tileink:#080910;--bar:#15110e}
+@supports (color:light-dark(#000,#fff)){:root,:root[data-theme]{--bg:light-dark(#fdf4eb,#15110e);--card:light-dark(#ffffff,#211b17);--ink:light-dark(#080910,#fdf4eb);--mute:light-dark(#6f6a6b,#b1aaaa);--soft:light-dark(#fbe9d8,#3a2c22);--peach:light-dark(#f8d4b0,#6b4a33);--coral:#ff4d2d;--line:light-dark(#efe6dc,#352c26);--tile:light-dark(#080910,#fdf4eb);--tileink:light-dark(#ffffff,#080910);--bar:light-dark(#fdf4eb,#15110e)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -80,7 +84,6 @@ textarea{resize:vertical;line-height:1.5}
 .dial svg{width:100%;height:100%}
 .read{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .time{font-weight:800;font-size:clamp(46px,6vw,58px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.on{font-size:13px;color:var(--mute);max-width:150px;margin:6px auto 0;line-height:1.3}
 .track{position:relative;height:112px;margin:4px 6px 0;border-bottom:2px dashed var(--line)}
 .corgi{position:absolute;bottom:-8px;width:150px;height:112px;left:calc(var(--p,1)*(100% - 150px));transition:left .5s linear}
 .ctl{display:flex;gap:8px;justify-content:center;margin-top:16px}
@@ -751,7 +754,7 @@ const wks=c=>{const m=String(c.when||'').match(/(\d+)(?:\D+(\d+))?/);return m?[+
 const inWk=(c,w)=>{const r=wks(c);return!r||w>=r[0]&&w<=r[1]};
 /* learning progress (PWA): sessions credited to an item's daily task 'L'+key, over its planned sessions (one a day in its weeks) */
 function itemSes(key,before){const i='L'+key,ds=new Set();for(const k in S.tp){const j=k.indexOf('|');if(k.slice(j+1)===i)ds.add(k.slice(0,j))}for(const d in S.done)if(S.done[d]&&S.done[d][i])ds.add(d);
-let n=0;ds.forEach(d=>{if(before&&d>=before)return;const want=+(((S.ov[d]||{})[i]||{}).n)||1;n+=S.done[d]&&S.done[d][i]?want:Math.min(want,S.tp[d+'|'+i]||0)});return n}
+let n=0;ds.forEach(d=>{if(before&&d>=before)return;const want=+(((S.ov[d]||{})[i]||{}).n)||1;n+=Math.max(S.tp[d+'|'+i]||0,S.done[d]&&S.done[d][i]?want:0)});return n}
 const planned=c=>{const r=wks(c);return r?7*(r[1]-r[0]+1):0};
 const autoPct=(c,before)=>{const p=planned(c);return p?itemSes(c.key,before)*100/p:0};
 const pOff=key=>{const o=(S.cpo||{})[key];return o?o:{v:+S.cpr[key]||0,d:''}};
@@ -879,7 +882,7 @@ function setMode(m){mode=m;run=false;left=dur(m);draw();renderToday()}
 const toast=(m,u)=>{$('tm').textContent=m;$('undo').hidden=!u;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),u?5000:2600)};
 function finish(){run=false;beep();pwaNotify(mode==='f'?'Focus session done. Time for a break.':'Break over. Ready for the next focus session?');if(desk?.notification&&notifOn)desk.notification.show({body:mode==='f'?'Focus session done. Time for a break.':'Break over. Ready for the next focus session?'}).catch(()=>{});if(mode==='f'){const d=tk(new Date());S.log[d]=(S.log[d]||0)+1;if(cur!==null){const k=d+'|'+cur;S.tp[k]=(S.tp[k]||0)+1}cyc++;save();toast('Focus session done. Time for a break.');setMode(cyc%4===0?'l':'s')}else{toast('Break over. Ready when you are.');setMode('f')}}
 setInterval(()=>{if(run){if(Date.now()>=end)finish();else draw()}},250);
-$('go').onclick=()=>{audio();if(run){left=Math.max(0,end-Date.now());run=false}else{end=Date.now()+left;run=true;scrollTo({top:0,behavior:'instant'})}draw()};
+$('go').onclick=()=>{audio();if(run){left=Math.max(0,end-Date.now());run=false}else{end=Date.now()+left;run=true;scrollTo(0,0)}draw()};
 $('reset').onclick=()=>{run=false;left=dur(mode);draw()};
 $('skip').onclick=()=>setMode(mode==='f'?(((cyc+1)%4===0)?'l':'s'):'f');
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
