@@ -321,16 +321,17 @@ dialog::backdrop{background:rgb(8 9 16/.45)}
 .trow .lnk{width:40px;height:40px;text-decoration:none;font-weight:700;background:var(--soft);box-shadow:none}
 .trow .rm{width:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--mute);font-size:20px}
 .jlink{display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--coral);text-decoration:none;font-size:15px;padding:8px}
-body.focusing .tasks{visibility:hidden;opacity:0;pointer-events:none}
+body.locked .tasks{display:none}
 .tasks{transition:opacity .3s}
 .topin{transition:opacity .4s}
 body.focusing .topin{opacity:.3}
 body.focusing .top:hover .topin,body.focusing .top:focus-within .topin{opacity:1}
 body.focusing .fdate{opacity:.4}
-@media(max-width:760px){.fctl{gap:22px}}
+@media(max-width:760px){.fctl{gap:22px;margin-top:14px}.fdate{margin-bottom:10px}.fdial{width:min(100%,340px,max(220px,calc(100svh - 502px)));margin-top:16px}.focus .track{height:80px}.focus .corgi{width:107px;height:80px;left:calc(50% - 53.5px)}.focus .cyc{margin-top:12px}}
 /* tabs locked while the timer runs */
 body.locked .btab a:not([aria-current=page]),body.locked .tabs a:not([aria-current=page]){opacity:.35;cursor:not-allowed}
 body.locked .btab a:not([aria-current=page]):hover,body.locked .tabs a:not([aria-current=page]):hover{color:var(--mute)}
+@media(max-width:760px){.btab{transition:background-color .4s,border-color .4s}body.locked .btab{background:transparent;border-top-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* progress v5 */
 .pcol{display:grid;gap:20px}
 .dlist{display:grid;gap:2px;max-height:min(70vh,640px);overflow:auto;margin-top:8px}
@@ -859,7 +860,7 @@ function setMode(m){mode=m;run=false;left=dur(m);draw();renderToday()}
 const toast=(m,u)=>{$('tm').textContent=m;$('undo').hidden=!u;$('toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',5000)};
 function finish(){run=false;beep();pwaNotify(mode==='f'?'Focus session done. Time for a break.':'Break over. Ready for the next focus session?');if(desk?.notification&&notifOn)desk.notification.show({body:mode==='f'?'Focus session done. Time for a break.':'Break over. Ready for the next focus session?'}).catch(()=>{});if(mode==='f'){const d=tk(new Date());S.log[d]=(S.log[d]||0)+1;if(cur!==null){const k=d+'|'+cur;S.tp[k]=(S.tp[k]||0)+1}cyc++;save();toast('Focus session done. Time for a break.');setMode(cyc%4===0?'l':'s')}else{toast('Break over. Ready when you are.');setMode('f')}}
 setInterval(()=>{if(run){if(Date.now()>=end)finish();else draw()}},250);
-$('go').onclick=()=>{audio();if(run){left=Math.max(0,end-Date.now());run=false}else{end=Date.now()+left;run=true}draw()};
+$('go').onclick=()=>{audio();if(run){left=Math.max(0,end-Date.now());run=false}else{end=Date.now()+left;run=true;scrollTo({top:0,behavior:'instant'})}draw()};
 $('reset').onclick=()=>{run=false;left=dur(mode);draw()};
 $('skip').onclick=()=>setMode(mode==='f'?(((cyc+1)%4===0)?'l':'s'):'f');
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
