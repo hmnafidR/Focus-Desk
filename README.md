@@ -15,10 +15,18 @@
 
 Most pomodoro apps are only a timer. Most planners never tell you what to do *right now*. Focus Desk connects the two:
 add what you want to learn and for which weeks, and it shows up on Today every day in those weeks. Open the app, tap a task, start the timer. Each finished session is logged against that task, so your daily
-list, your weekly progress and your streaks all update on their own.
+list, your weekly progress, your streaks and how far through each course or book you are all update on their own.
 
 The design is deliberately quiet: one primary action per screen, soft colours, large type and no clutter. That makes it a good
 fit for anyone who finds busy productivity tools distracting.
+
+## How it works
+
+1. **Add something to learn.** In Learn, add a course, book, video or article and give it weeks, for example "Weeks 1 to 2".
+2. **It shows up every day.** On each day of those weeks it appears on Today as one 25-minute session.
+3. **Focus.** Tap it, start the timer. A finished session, or ticking the task off, counts toward that item.
+4. **Progress fills in.** Weeks 1 to 2 means 14 sessions, so each one adds about 7%. Drag the slider in Progress to correct it by hand at any time; later sessions keep adding on top.
+5. **Finished or not.** At 100% the item is marked **Done** and leaves Today from the next day. If its weeks pass first, it carries over: it stays on Today, marked **Overdue**, until it reaches 100% or you remove it.
 
 ## Features
 
@@ -78,7 +86,7 @@ review it in a browser preview at phone and desktop sizes, then refine.
 
 - **UI:** semantic HTML, CSS custom properties for the palette, CSS grid and flexbox, and native `<dialog>` for sheets.
 - **State:** a single JavaScript object, saved as JSON to `localStorage` on every change. On load, older saved data is upgraded to the current shape.
-- **Planning:** the sample plan is plain data in `plan/sample.js` (learning items with their weeks, categories, notes). Each day's list is computed from the Learn items whose weeks include that day, plus your one-off tasks, repeating tasks and edits for that day. Swap in your own plan file to ship a different starting plan.
+- **Planning:** the sample plan is plain data in `plan/sample.js` (learning items with their weeks, categories, notes). Each day's list is computed from the Learn items whose weeks include that day, plus your one-off tasks, repeating tasks and edits for that day. An item's progress is computed from the sessions logged against it, plus any manual adjustment; unfinished items past their weeks stay on the list. Swap in your own plan file to ship a different starting plan.
 - **Animation:** a Lottie corgi, rendered by `lottie_light`. The animation JSON is inlined at build time.
 - **PWA:** a web app manifest, generated icons and a small service worker. The page is fetched from the network first, so updates arrive quickly; the font, library and icons are served from the cache first.
 
@@ -95,7 +103,7 @@ review it in a browser preview at phone and desktop sizes, then refine.
 **Change history.** Each design iteration was applied as a small Python patch script that makes exact, asserted text
 replacements to `src.html`, so every change was reviewable and repeatable. In order, the iterations added task
 editing, course auto-fill, a timer fix, the course tracker, three Progress page redesigns, the PWA, light and dark mode,
-a distraction-free running screen, a broader Learn list, days built from the Learn list, and the Outfit typeface.
+a distraction-free running screen, a broader Learn list, days built from the Learn list, the Outfit typeface, and automatic learning progress with carry-over.
 
 ## Project layout
 

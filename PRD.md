@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Product** | Focus Desk, a pomodoro timer and planner (installable web app) |
-| **Status** | v4.4 shipped. This document describes the current product and what comes next. |
+| **Status** | v4.5 shipped. This document describes the current product and what comes next. |
 | **Platforms** | Any modern browser. Installable as a PWA on Android, iOS/iPadOS, Windows, macOS and ChromeOS. |
 
 ---
@@ -31,7 +31,7 @@ People who use timers to focus face a gap between *planning* and *doing*:
 
 **Goals**
 1. Get the user from opening the app to a running focus session in **two taps**.
-2. Make progress **automatic**: completing sessions updates tasks, days, weeks and streaks.
+2. Make progress **automatic**: completing sessions updates tasks, days, weeks, streaks and each learning item's % complete.
 3. Turn a long-term plan into a **sustainable daily rhythm** of a few sessions per day.
 4. Keep the interface **calm, legible and symmetrical**, with one clear primary action per screen.
 5. Work **offline and installed** on phones and desktops, with **no account**.
@@ -47,7 +47,7 @@ People who use timers to focus face a gap between *planning* and *doing*:
 
 | Persona | Need | How Focus Desk helps |
 | --- | --- | --- |
-| **The self-directed learner**: working through online courses alongside a job | A daily study rhythm and visible progress across several courses | Learning list (courses, books, videos, articles) with links, a priority order and a progress slider for each course; tasks linked to courses; weekly ring gauge |
+| **The self-directed learner**: working through online courses alongside a job | A daily study rhythm and visible progress across several courses | Learning list (courses, books, videos, articles) with links and weeks; each item becomes a daily task, its % complete fills in from sessions (adjustable by hand), and unfinished items carry over; weekly ring gauge |
 | **The easily distracted professional** | Fewer decisions and fewer visual triggers while working | One primary action per screen, a large timer and a quiet palette; while the timer runs only the timer stays on screen and the other tabs lock |
 | **The student** | Short, repeatable study blocks and a sense of momentum | Pomodoro cycles, day streaks, and a calendar of full and partial days |
 | **The privacy-conscious user** | Productivity tooling without accounts or tracking | Local-only storage, no sign-up, works offline |
