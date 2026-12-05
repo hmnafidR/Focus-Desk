@@ -454,6 +454,7 @@ body.focusing .fdate{opacity:.4}
 html.pwa .pwa-only{display:block}
 html.pwa .desk-only{display:none}
 html.notpl .tpl-only{display:none!important}
+html.noproj .proj-only{display:none!important}
 html:not(.notpl) .notpl-only{display:none}
 #obd{max-width:520px}
 .obh{text-align:center;padding:8px 0 4px}
@@ -553,7 +554,7 @@ body{padding-bottom:84px}
 <div class="list" id="selplan"></div>
 </section>
 </div>
-<section class="card crsc"><div class="mh"><div><p class="eyebrow">Courses</p><h3>Your learning path</h3></div><span class="csub">Drag to reorder · top is priority</span></div><div class="ctl" id="ctrk"></div></section>
+<section class="card crsc"><div class="mh"><div><p class="eyebrow">Learning</p><h3>Your learning path</h3></div><span class="csub">Drag to reorder · top is priority</span></div><div class="ctl" id="ctrk"></div></section>
 </main>
 
 <!-- PLAN -->
@@ -568,9 +569,9 @@ body{padding-bottom:84px}
 <!-- LEARN -->
 <main class="view" id="v-learn" data-v="learn" hidden>
 <div class="vh"><h1>Learn</h1></div>
-<nav class="subnav tpl-only" aria-label="Learn sections"><a href="#learn" data-s="l-courses">Courses</a><a href="#learn" data-s="l-projs">Projects</a></nav>
-<section id="l-courses"><div class="mh"><h2>Your courses</h2><button class="addb" id="addc">+ Add course</button></div><p class="lede"><span class="tpl-only">Every course on the plan, when it runs and why. </span><span class="notpl-only">Add the courses you are taking. Pick one when you add a task and its link fills in. </span>Course names in your tasks open the course directly.</p><div class="crsg" id="courses"></div></section>
-<section id="l-projs" class="sec tpl-only"><h2 id="projh"></h2><p class="lede" id="projl"></p><div class="projs" id="projs"></div></section>
+<nav class="subnav tpl-only proj-only" aria-label="Learn sections"><a href="#learn" data-s="l-courses">Learning list</a><a href="#learn" data-s="l-projs">Projects</a></nav>
+<section id="l-courses"><div class="mh"><h2>Your learning list</h2><button class="addb" id="addc">+ Add</button></div><p class="lede"><span class="tpl-only">Everything on the plan, when it is used and why. </span><span class="notpl-only">Add the courses, books, videos and articles you are working through. </span>Pick one when you add a task and its link fills in.</p><div class="crsg" id="courses"></div></section>
+<section id="l-projs" class="sec tpl-only proj-only"><h2 id="projh"></h2><p class="lede" id="projl"></p><div class="projs" id="projs"></div></section>
 </main>
 
 <nav class="btab" aria-label="Sections" id="btab"></nav>
@@ -599,12 +600,12 @@ body{padding-bottom:84px}
 <dialog id="taskd" aria-labelledby="tdh"><form class="dlg" id="taskf">
 <div class="mh"><h2 id="tdh" style="margin:0">Add a task</h2><button type="button" class="icb" data-close aria-label="Close">×</button></div>
 <div class="fields">
-<div class="seg tsrc" id="tt_src" role="group" aria-label="Task type"><button type="button" data-src="own" aria-pressed="true">Own task</button><button type="button" data-src="course" aria-pressed="false">From a course</button></div>
-<label class="wide" for="tt_c" id="tt_cl" hidden>Course<select id="tt_c"></select></label>
+<div class="seg tsrc" id="tt_src" role="group" aria-label="Task type"><button type="button" data-src="own" aria-pressed="true">Own task</button><button type="button" data-src="course" aria-pressed="false">From your list</button></div>
+<label class="wide" for="tt_c" id="tt_cl" hidden>From your learning list<select id="tt_c"></select></label>
 <label class="wide" for="tt_t">Task<input id="tt_t" required maxlength="80" placeholder=""></label>
 <div class="clink" id="tt_cu" hidden></div>
 <label for="tt_d" id="tt_dl">Date<input type="date" id="tt_d" required></label>
-<label for="tt_k" id="tt_kl">Category<select id="tt_k"></select></label><div class="newcat wide" id="tt_nc" hidden><label for="tt_cn" style="color:var(--ink)">New category name<input id="tt_cn" maxlength="30" placeholder="Statistics"></label><div class="sws" id="tt_sw" role="radiogroup" aria-label="Category colour"></div></div>
+<label for="tt_k" id="tt_kl">Category<select id="tt_k"></select></label><div class="newcat wide" id="tt_nc" hidden><label for="tt_cn" style="color:var(--ink)">New category name<input id="tt_cn" maxlength="30" placeholder="e.g. Reading"></label><div class="sws" id="tt_sw" role="radiogroup" aria-label="Category colour"></div></div>
 <div class="est"><span class="lbl" id="tt_nl">How long will it take?</span>
 <div class="durs" id="tt_durs" role="group" aria-labelledby="tt_nl"><button type="button" data-n="1">25 min</button><button type="button" data-n="2">50 min</button><button type="button" data-n="3">1 h 15 m</button><button type="button" data-n="4">1 h 40 m</button><button type="button" data-n="6">2 h 30 m</button></div>
 <div class="stp"><button type="button" id="tt_minus" aria-label="One session less">−</button><output id="tt_n" aria-live="polite">2</output><button type="button" id="tt_plus" aria-label="One session more">+</button><span class="small">sessions of 25 min</span></div>
@@ -622,11 +623,11 @@ body{padding-bottom:84px}
 <dialog id="crsd" aria-labelledby="cdh"><form class="dlg" id="crsf">
 <div class="mh"><h2 id="cdh" style="margin:0">Add a course</h2><button type="button" class="icb" data-close aria-label="Close">×</button></div>
 <div class="fields">
-<label class="wide" for="cc_n">Course name<input id="cc_n" required maxlength="80" placeholder="Statistics for Data Science"></label>
-<label for="cc_b">Teacher or platform<input id="cc_b" maxlength="60"></label>
+<label for="cc_t">Type<select id="cc_t"><option value="course">Course</option><option value="book">Book</option><option value="video">Video</option><option value="article">Article</option><option value="other">Other</option></select></label><label class="wide" for="cc_n">Title<input id="cc_n" required maxlength="80" placeholder="Title of the course, book or video"></label>
+<label for="cc_b">Author, teacher or platform<input id="cc_b" maxlength="60"></label>
 <label for="cc_u">Link<input id="cc_u" type="url" placeholder="https://"></label>
-<label for="cc_k">Category<select id="cc_k"></select></label><div class="newcat wide" id="cc_nc" hidden><label for="cc_cn" style="color:var(--ink)">New category name<input id="cc_cn" maxlength="30" placeholder="Statistics"></label><div class="sws" id="cc_sw" role="radiogroup" aria-label="Category colour"></div></div>
-<label for="cc_w">When, optional<input id="cc_w" maxlength="40" placeholder="Weeks 6 to 10"></label>
+<label for="cc_k">Category<select id="cc_k"></select></label><div class="newcat wide" id="cc_nc" hidden><label for="cc_cn" style="color:var(--ink)">New category name<input id="cc_cn" maxlength="30" placeholder="e.g. Reading"></label><div class="sws" id="cc_sw" role="radiogroup" aria-label="Category colour"></div></div>
+<label for="cc_w">When, optional<input id="cc_w" maxlength="40" placeholder="e.g. This month"></label>
 <label class="wide" for="cc_y">Why it matters, optional<input id="cc_y" maxlength="160"></label>
 </div>
 <label class="prl wide" for="cc_pr">How far through are you? <output id="cc_pro">0%</output><input type="range" id="cc_pr" class="cpr" min="0" max="100" step="1" value="0"></label>
@@ -639,7 +640,7 @@ body{padding-bottom:84px}
 <div class="obh"><svg class="ob-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#f8d4b0" stroke-width="8"/><path d="M32 10a22 22 0 1 1-20.9 28.8" fill="none" stroke="#ff4d2d" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg><h2 id="obt">Welcome to Focus Desk</h2><p>A calm pomodoro timer with a plan behind it. Everything stays on this device.</p></div>
 <div class="obc" role="radiogroup" aria-label="How do you want to start?">
 <label><input type="radio" name="obp" value="tpl" checked><div><b id="obtn"></b><span id="obtd"></span></div></label>
-<label><input type="radio" name="obp" value="blank"><div><b>Start blank</b><span>An empty timer and planner. Add your own tasks and courses.</span></div></label>
+<label><input type="radio" name="obp" value="blank"><div><b>Start blank</b><span>An empty timer and planner. Add your own tasks, courses and books.</span></div></label>
 </div>
 <div class="fields">
 <label for="ob_s">Start date<input type="date" id="ob_s" required></label>
@@ -674,6 +675,7 @@ const $=id=>document.getElementById(id);
 let cur=null,mode='f',run=false,end=0,left=S.set.f*60e3,cyc=0,actx=null,lastDel=null,sel=new Date(),view=new Date(sel.getFullYear(),sel.getMonth(),1),corgi=null,route='today';
 
 const TPL=()=>S.tpl!==false;
+const TY={course:'Course',book:'Book',video:'Video',article:'Article',other:'Other'},tyN=c=>TY[c&&c.ty]||'Course';
 const week=d=>Math.floor(Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-pd(S.start))/864e5)/7)+1;
 const phase=w=>PH.find(p=>w>=p.w[0]&&w<=p.w[1])||(w<1?PH[0]:PH.at(-1));
 const slot=(p,k)=>k==='rev'?REV:p[k];
@@ -741,7 +743,7 @@ $('selplan').innerHTML=plan(sel).map(o=>taskRow(o,day,0)).join('');
 if(!dg)renderTrack();
 $('cs4').textContent=dd.length;
 }
-function renderTrack(){const cs=courses();$('ctrk').innerHTML=cs.map((c,i)=>{const p=Math.max(0,Math.min(100,+S.cpr[c.key]||0));return `<div class="crow" data-key="${esc(c.key)}"><button type="button" class="drag" data-drag aria-label="Reorder ${esc(c.n)}, position ${i+1}. Use the up and down arrow keys.">${GRIP}</button><div><div class="ch"><span class="rk ${i?'':'top'}">${i+1}</span><b>${esc(c.n)}</b><span class="pv ${p>=100?'dn':''}">${p>=100?'Done':p+'%'}</span></div><input type="range" class="cpr" min="0" max="100" step="1" value="${p}" style="--v:${p}%" aria-label="${esc(c.n)}, percent complete"></div><button type="button" class="rm ed" data-edc="${esc(c.key)}" aria-label="Edit ${esc(c.n)}">${PEN}</button></div>`}).join('');if(!cs.length)$('ctrk').innerHTML='<p class="small" style="margin:8px 0 0">No courses yet. Add them under Learn and track your progress here.</p>'}
+function renderTrack(){const cs=courses();$('ctrk').innerHTML=cs.map((c,i)=>{const p=Math.max(0,Math.min(100,+S.cpr[c.key]||0));return `<div class="crow" data-key="${esc(c.key)}"><button type="button" class="drag" data-drag aria-label="Reorder ${esc(c.n)}, position ${i+1}. Use the up and down arrow keys.">${GRIP}</button><div><div class="ch"><span class="rk ${i?'':'top'}">${i+1}</span><b>${esc(c.n)}</b><span class="pv ${p>=100?'dn':''}">${p>=100?'Done':p+'%'}</span></div><input type="range" class="cpr" min="0" max="100" step="1" value="${p}" style="--v:${p}%" aria-label="${esc(c.n)}, percent complete"></div><button type="button" class="rm ed" data-edc="${esc(c.key)}" aria-label="Edit ${esc(c.n)}">${PEN}</button></div>`}).join('');if(!cs.length)$('ctrk').innerHTML='<p class="small" style="margin:8px 0 0">Nothing here yet. Add courses, books and more under Learn, then track them here.</p>'}
 function renumber(){[...$('ctrk').children].forEach((r,i)=>{const k=r.querySelector('.rk');k.textContent=i+1;k.classList.toggle('top',!i)})}
 function saveOrder(){S.co=[...$('ctrk').children].map(r=>r.dataset.key);save();all()}
 let dg=null;
@@ -753,7 +755,7 @@ addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;e.preventD
 const to=dg.mids.filter((m,i)=>i!==dg.from&&m<c).length;if(to===dg.to)return;dg.to=to;
 dg.rows.forEach((r,i)=>{if(i!==dg.from)r.style.transform=dg.from<i&&i<=to?`translateY(${-dg.h}px)`:to<=i&&i<dg.from?`translateY(${dg.h}px)`:'';const n=dpos(i,dg.from,to),k=r.querySelector('.rk');k.textContent=n+1;k.classList.toggle('top',!n)})},{passive:false});
 const endDrag=e=>{if(!dg||(e&&e.pointerId!==dg.id))return;const{row,rows,from,to}=dg;dg=null;rows.forEach(r=>{r.style.transition='';r.style.transform=''});row.classList.remove('lift');
-if(to!==from){const L=$('ctrk'),rest=rows.filter(r=>r!==row);L.insertBefore(row,rest[to]||null);saveOrder();toast('Course order saved')}};
+if(to!==from){const L=$('ctrk'),rest=rows.filter(r=>r!==row);L.insertBefore(row,rest[to]||null);saveOrder();toast('Order saved')}};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 $('ctrk').addEventListener('keydown',e=>{const h=e.target.closest('[data-drag]');if(!h||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const L=$('ctrk'),row=h.closest('.crow'),k=row.dataset.key,sib=e.key==='ArrowUp'?row.previousElementSibling:row.nextElementSibling;if(!sib)return;if(e.key==='ArrowUp')L.insertBefore(row,sib);else L.insertBefore(sib,row);saveOrder();const nh=$('ctrk').querySelector(`[data-key="${CSS.escape(k)}"] [data-drag]`);if(nh)nh.focus()});
 $('ctrk').addEventListener('click',e=>{const b=e.target.closest('[data-edc]');if(b)openCourse(b.dataset.edc)});
@@ -765,7 +767,7 @@ $('pm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);rende
 $('nm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()};
 
 /* plan + learn */
-function renderStatic(){document.documentElement.classList.toggle('notpl',!TPL());if(!TPL()){document.querySelectorAll('#pseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='week'));$('pp-week').hidden=false;$('pp-road').hidden=true}
+function renderStatic(){document.documentElement.classList.toggle('notpl',!TPL());document.documentElement.classList.toggle('noproj',!TPL()||!PROJ.length);if(!TPL()){document.querySelectorAll('#pseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='week'));$('pp-week').hidden=false;$('pp-road').hidden=true}
 const t=new Date(),w=week(t),wc=Math.max(1,Math.min(24,w)),p=phase(w),m=mon(t);
 $('psub').textContent=!TPL()?'Your week':w<1?`Starts ${pd(S.start).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}`:w>TPLN.weeks?`All ${TPLN.weeks} weeks complete`:`Week ${w} of ${TPLN.weeks} · ${p.n}`;
 $('wkbar').innerHTML=Array.from({length:24},(_,i)=>{const ph=phase(i+1);return `<i class="${i+1<w?'past':''} ${i+1===w?'cw':''}" style="background:${ph.c}" title="Week ${i+1}: ${esc(ph.n)}"></i>`}).join('');
@@ -773,7 +775,7 @@ $('week').innerHTML=[1,2,3,4,5,6,0].map(dw=>{const d=addD(m,(dw+6)%7),k=tk(d),pl
 return `<button class="wrow ${dw===t.getDay()?'nw':''}" data-go="${k}"><span class="wd"><b>${DN[dw]}</b><span>${d.getDate()} ${d.toLocaleDateString(undefined,{month:'short'})}</span></span><span class="wb">${pl.length?'':`<span class="small">${tk(d)<S.start?'Before your start date':'Nothing planned'}</span>`}${pl.map(o=>`<span class="wchip" style="${dn[o.i]?'opacity:.45;text-decoration:line-through':''}"><i style="background:${BC[o.k]||'#999'}"></i>${esc(o.t)}${o.n>1?` ×${o.n}`:''}</span>`).join('')}</span><span class="wh">${tot?fm(tot*S.set.f):''}</span></button>`}).join('');
 $('phases').innerHTML=PH.map((p,i)=>{const stt=wc>p.w[1]?'donep':wc>=p.w[0]?'nowp':'';
 return `<details class="phr ${stt}" ${stt==='nowp'?'open':''}><summary><span class="pst">${stt==='donep'?'✓':i+1}</span><span><b>${esc(p.n)}</b><span class="g">Weeks ${p.w[0]} to ${p.w[1]}</span></span></summary><div class="phb"><p>${esc(p.goal)}</p><p><b>Main:</b> ${lk(p.A)}<br><b>Second:</b> ${lk(p.B)}</p></div></details>`}).join('');
-$('courses').innerHTML=courses().map(c=>{const u=okUrl(c.u),ses=c.mine?S.rt.filter(r=>r.cid===c.id):[];return `<div class="card crs"><span class="chip" style="background:${C[c.k]?C[c.k][1]:'#ece4dc'};color:#080910">${esc(c.when||'Your course')}</span><h3>${esc(c.n)}</h3><div class="small">${esc(c.by||'Added by you')}${c.mine&&C[c.k]?' · '+esc(C[c.k][0]):''}</div><p>${esc(c.why||'')}</p>${ses.map(r=>`<div class="small"><b>Study:</b> ${esc(r.days.map(d=>DN[d]).join(', '))} · ${fm(+r.n*S.set.f)}</div>`).join('')}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${u?`<a class="go2" href="${esc(u)}" target="_blank" rel="noopener">Open course ↗</a>`:`<span class="go2">${c.mine?'No link':'Your pick'}</span>`}<button class="ghost rmc" data-edc="${esc(c.key)}">Edit</button>${c.mine?`<button class="ghost rmc" data-rmc="${c.id}">Remove</button>`:''}</div></div>`}).join('');if(!courses().length)$('courses').innerHTML='<p class="small">No courses yet. Tap + Add course to start your list.</p>';
+$('courses').innerHTML=courses().map(c=>{const u=okUrl(c.u),ses=c.mine?S.rt.filter(r=>r.cid===c.id):[];return `<div class="card crs"><span class="chip" style="background:${C[c.k]?C[c.k][1]:'#ece4dc'};color:#080910">${esc(tyN(c))}${c.when?' · '+esc(c.when):''}</span><h3>${esc(c.n)}</h3><div class="small">${esc(c.by||'Added by you')}${c.mine&&C[c.k]?' · '+esc(C[c.k][0]):''}</div><p>${esc(c.why||'')}</p>${ses.map(r=>`<div class="small"><b>Study:</b> ${esc(r.days.map(d=>DN[d]).join(', '))} · ${fm(+r.n*S.set.f)}</div>`).join('')}<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${u?`<a class="go2" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a>`:`<span class="go2">${c.mine?'No link':'Your pick'}</span>`}<button class="ghost rmc" data-edc="${esc(c.key)}">Edit</button>${c.mine?`<button class="ghost rmc" data-rmc="${c.id}">Remove</button>`:''}</div></div>`}).join('');if(!courses().length)$('courses').innerHTML='<p class="small">Nothing here yet. Tap + Add for a course, book, video or article.</p>';
 renderProj();
 }
 $('pseg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('#pseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.pp').forEach(x=>x.hidden=x.id!=='pp-'+b.dataset.p)};
@@ -839,7 +841,7 @@ let edit=null,tsrc='own',lastC='';
 const allCourses=courses;
 function setSrc(m){tsrc=m;document.querySelectorAll('#tt_src button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===m));const co=m==='course';$('tt_cl').hidden=$('tt_cu').hidden=!co;$('tt_kl').hidden=$('tt_ul').hidden=co;if(co){$('tt_nc').hidden=true;pickCourse()}else{lastC=''}}
 function pickCourse(){const c=allCourses().find(x=>x.key===$('tt_c').value);if(!c)return;const t=$('tt_t').value.trim();if(!t||t===lastC)$('tt_t').value=c.n;lastC=c.n;if(C[c.k])$('tt_k').value=c.k;const u=okUrl(c.u);$('tt_u').value=u;if(!$('tt_m').value.trim()||$('tt_m').dataset.auto)$('tt_m').value=c.by||'',$('tt_m').dataset.auto=1;$('tt_cu').innerHTML=u?`Link: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:'This course has no link.'}
-function fillCourses(sel){$('tt_c').innerHTML=allCourses().map(c=>`<option value="${esc(c.key)}">${esc(c.n)}</option>`).join('');if(sel)$('tt_c').value=sel}
+function fillCourses(sel){$('tt_c').innerHTML=allCourses().map(c=>`<option value="${esc(c.key)}">${esc(c.n)} · ${tyN(c)}</option>`).join('');if(sel)$('tt_c').value=sel}
 $('tt_src').onclick=e=>{const b=e.target.closest('[data-src]');if(b)setSrc(b.dataset.src)};
 $('tt_c').onchange=pickCourse;
 $('tt_m').addEventListener('input',()=>delete $('tt_m').dataset.auto);
@@ -854,14 +856,14 @@ if(days.length)S.rt.push({...o,days,from:d,to:$('tt_to').value||''});else(S.ct[d
 save();closeD($('taskd'));all();toast(days.length?'Repeating task added':'Task added')};
 let cedit=null;
 const syncPr=()=>{$('cc_pro').textContent=$('cc_pr').value+'%';$('cc_pr').style.setProperty('--v',$('cc_pr').value+'%')};$('cc_pr').oninput=syncPr;
-function crsMode(ed){$('cdh').textContent=ed?'Edit course':'Add a course';$('cc_sub').textContent=ed?'Save':'Add course';$('cc_sch').hidden=!!ed}
-function openCourse(key){const c=courses().find(x=>x.key===key);if(!c)return;cedit=key;$('crsf').reset();crsMode(1);$('cc_n').value=c.n;$('cc_b').value=c.by||'';$('cc_u').value=okUrl(c.u);$('cc_k').value=C[c.k]?c.k:'build';$('cc_nc').hidden=true;$('cc_w').value=c.when||'';$('cc_y').value=c.why||'';const p=+S.cpr[key]||0;$('cc_pr').value=p;syncPr();openD($('crsd'));$('cc_n').focus()}
-$('addc').onclick=()=>{cedit=null;$('crsf').reset();crsMode(0);syncPr();$('cc_f').value=tk(new Date());$('cc_k').value=C.de?'de':Object.keys(C)[0];$('cc_nc').hidden=true;openD($('crsd'));$('cc_n').focus()};
-$('crsf').onsubmit=e=>{e.preventDefault();const n=$('cc_n').value.trim();if(!n)return;const k=catFrom('cc');if(!k)return;if(cedit){const f={n,by:$('cc_b').value.trim(),u:okUrl($('cc_u').value),k,when:$('cc_w').value.trim(),why:$('cc_y').value.trim()};if(cedit[0]==='u'){const it=S.cc.find(c=>'u'+c.id===cedit);if(it){Object.assign(it,f);S.rt.filter(r=>r.cid===it.id).forEach(r=>{r.t=n;r.u=f.u;r.k=k})}}else S.cov[cedit]=f;S.cpr[cedit]=+$('cc_pr').value;cedit=null;save();closeD($('crsd'));all();toast('Course updated');return}const id=Date.now(),days=picked('cc_days'),u=okUrl($('cc_u').value);
-S.cc.push({id,n,by:$('cc_b').value.trim(),k,when:$('cc_w').value.trim(),u,why:$('cc_y').value.trim()});S.cpr['u'+id]=+$('cc_pr').value;
-if(days.length)S.rt.push({id:id+1,t:n,m:'Course session',n:+$('cc_p').value,k,u,days,from:$('cc_f').value||tk(new Date()),to:$('cc_to').value||'',cid:id});
-save();closeD($('crsd'));all();toast(days.length?'Course added and scheduled':'Course added')};
-$('courses').onclick=e=>{const ed=e.target.closest('[data-edc]');if(ed){openCourse(ed.dataset.edc);return}const b=e.target.closest('[data-rmc]');if(!b)return;const id=+b.dataset.rmc,i=S.cc.findIndex(c=>c.id===id);if(i<0)return;const[c]=S.cc.splice(i,1),rs=S.rt.filter(r=>r.cid===id);S.rt=S.rt.filter(r=>r.cid!==id);undoFn=()=>{S.cc.splice(i,0,c);S.rt.push(...rs)};save();all();toast('Course removed',1)};
+function crsMode(ed){$('cdh').textContent=ed?'Edit':'Add to your learning list';$('cc_sub').textContent=ed?'Save':'Add';$('cc_sch').hidden=!!ed}
+function openCourse(key){const c=courses().find(x=>x.key===key);if(!c)return;cedit=key;$('crsf').reset();crsMode(1);$('cc_t').value=TY[c.ty]?c.ty:'course';$('cc_n').value=c.n;$('cc_b').value=c.by||'';$('cc_u').value=okUrl(c.u);$('cc_k').value=C[c.k]?c.k:'build';$('cc_nc').hidden=true;$('cc_w').value=c.when||'';$('cc_y').value=c.why||'';const p=+S.cpr[key]||0;$('cc_pr').value=p;syncPr();openD($('crsd'));$('cc_n').focus()}
+$('addc').onclick=()=>{cedit=null;$('crsf').reset();crsMode(0);$('cc_t').value='course';syncPr();$('cc_f').value=tk(new Date());$('cc_k').value=C.de?'de':Object.keys(C)[0];$('cc_nc').hidden=true;openD($('crsd'));$('cc_n').focus()};
+$('crsf').onsubmit=e=>{e.preventDefault();const n=$('cc_n').value.trim();if(!n)return;const k=catFrom('cc');if(!k)return;const ty=$('cc_t').value;if(cedit){const f={ty,n,by:$('cc_b').value.trim(),u:okUrl($('cc_u').value),k,when:$('cc_w').value.trim(),why:$('cc_y').value.trim()};if(cedit[0]==='u'){const it=S.cc.find(c=>'u'+c.id===cedit);if(it){Object.assign(it,f);S.rt.filter(r=>r.cid===it.id).forEach(r=>{r.t=n;r.u=f.u;r.k=k})}}else S.cov[cedit]=f;S.cpr[cedit]=+$('cc_pr').value;cedit=null;save();closeD($('crsd'));all();toast(TY[ty]+' updated');return}const id=Date.now(),days=picked('cc_days'),u=okUrl($('cc_u').value);
+S.cc.push({id,ty,n,by:$('cc_b').value.trim(),k,when:$('cc_w').value.trim(),u,why:$('cc_y').value.trim()});S.cpr['u'+id]=+$('cc_pr').value;
+if(days.length)S.rt.push({id:id+1,t:n,m:'Study session',n:+$('cc_p').value,k,u,days,from:$('cc_f').value||tk(new Date()),to:$('cc_to').value||'',cid:id});
+save();closeD($('crsd'));all();toast(TY[ty]+(days.length?' added and scheduled':' added'))};
+$('courses').onclick=e=>{const ed=e.target.closest('[data-edc]');if(ed){openCourse(ed.dataset.edc);return}const b=e.target.closest('[data-rmc]');if(!b)return;const id=+b.dataset.rmc,i=S.cc.findIndex(c=>c.id===id);if(i<0)return;const[c]=S.cc.splice(i,1),rs=S.rt.filter(r=>r.cid===id);S.rt=S.rt.filter(r=>r.cid!==id);undoFn=()=>{S.cc.splice(i,0,c);S.rt.push(...rs)};save();all();toast(tyN(c)+' removed',1)};
 
 /* desktop app: install, data file, notifications */
 function queueFile(){clearTimeout(ft);ft=setTimeout(async()=>{try{await desk.fs.mkdir(FDIR,{recursive:true});await desk.fs.writeFile(FILE+'.tmp',JSON.stringify(S,null,1),'utf8');await desk.fs.rename(FILE+'.tmp',FILE);if(!queueFile.ok){queueFile.ok=1;setDeskStatus()}}catch(e){fileOn=false;setDeskStatus('Could not write the data file: '+e.message)}},600)}
