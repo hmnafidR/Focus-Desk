@@ -322,10 +322,13 @@ dialog::backdrop{background:rgb(8 9 16/.45)}
 .trow .rm{width:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;color:var(--mute);font-size:20px}
 .jlink{display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--coral);text-decoration:none;font-size:15px;padding:8px}
 body.locked .tasks{display:none}
+#fdate,#modes,#fses,#on{transition:opacity .3s,visibility .3s}
+body.locked #fdate,body.locked #modes,body.locked #fses,body.locked #on.none{visibility:hidden;opacity:0}
+body.locked #cyc,body.locked #dayline{display:none}
 .tasks{transition:opacity .3s}
 .topin{transition:opacity .4s}
-body.focusing .topin{opacity:.3}
-body.focusing .top:hover .topin,body.focusing .top:focus-within .topin{opacity:1}
+body.locked .topin{opacity:.3}
+body.locked .top:hover .topin,body.locked .top:focus-within .topin{opacity:1}
 body.focusing .fdate{opacity:.4}
 @media(max-width:760px){.fctl{gap:22px;margin-top:14px}.fdate{margin-bottom:10px}.fdial{width:min(100%,340px,max(220px,calc(100svh - 502px)));margin-top:16px}.focus .track{height:80px}.focus .corgi{width:107px;height:80px;left:calc(50% - 53.5px)}.focus .cyc{margin-top:12px}}
 /* tabs locked while the timer runs */
@@ -777,7 +780,7 @@ $('fdate').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numer
 if(cur!==null&&!pl.some(o=>o.i===cur))cur=null;
 $('today').innerHTML=pl.map(o=>{const isd=!!dn[o.i],got=Math.min(o.n,S.tp[day+'|'+o.i]||0),on=cur===o.i;return `<div class="trow ${on?'on':''} ${isd?'dn':''}"><input type="checkbox" class="ck" data-d="${o.i}" data-day="${day}" ${isd?'checked':''} aria-label="Mark done: ${esc(o.t)}"><button class="tsel" data-f="${o.i}" aria-pressed="${on}"><b>${esc(o.t)}</b><span><span class="dot" style="background:${BC[o.k]||'#999'}"></span>${o.at} · ${est(o.n)} ${dots(o.n,isd?o.n:got)}${on?' <em class="ftag">Focusing</em>':''}</span></button>${o.u?`<a class="sml lnk" href="${esc(o.u)}" target="_blank" rel="noopener" aria-label="Open ${esc(o.t)}">↗</a>`:'<span></span>'}<button class="rm ed" data-ed="${o.i}" data-day="${day}" aria-label="Edit ${esc(o.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`}).join('')||(day<S.start?`<p class="small">Your plan starts ${esc(pd(S.start).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}.</p>`:'<p class="small">Nothing planned today. Add a task if you like.</p>');
 const sl=pl.find(o=>o.i===cur);
-$('on').textContent=mode==='f'?(sl?sl.t:'Choose a task'):mode==='s'?'Short break':'Long break';
+$('on').textContent=mode==='f'?(sl?sl.t:'Choose a task'):mode==='s'?'Short break':'Long break';$('on').classList.toggle('none',mode==='f'&&!sl);
 $('dayline').textContent=g.goal&&g.got>=g.goal?`Day complete · ${streak()} day streak`:`${g.got} of ${g.goal} sessions today · ${fm((g.goal-g.got)*S.set.f)} of focus left`;
 const sg=sl?Math.min(sl.n,S.tp[day+'|'+sl.i]||0):0;$('fses').textContent=mode==='f'&&sl?(dn[sl.i]||sg>=sl.n?`All ${sl.n} sessions done`:`Session ${sg+1} of ${sl.n}`):'';
 }
