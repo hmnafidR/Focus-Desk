@@ -2,7 +2,7 @@
 
 **A calm pomodoro timer with a plan behind it.** Focus Desk combines a focus timer, a daily task list, a weekly planner and a course tracker in one installable web app. It works offline, and all your data stays on your device.
 
-**Open the app:** https://hmnafidr.github.io/Focus-Desk_Pomodoro_PWA/
+**Open the app:** https://hmnafidr.github.io/Focus-Desk/
 
 <p align="center">
   <img src="screenshots/timer.jpg" width="240" alt="Focus timer with a ring, mode switch and a running corgi">
