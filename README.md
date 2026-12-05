@@ -44,7 +44,7 @@ fit for anyone who finds busy productivity tools distracting.
 - **Works offline** once opened. A service worker caches the app and its font.
 - **Notifications** when a focus session or break ends (after you allow them).
 - **Backup** to a file and restore from a file, or copy and paste a backup as text.
-- **First-run setup:** start blank, or start from an 8-week sample plan with placeholder courses, books and tasks that you rename to fit your goal. Then set your start date and daily start times.
+- **First-run setup:** start blank, or start from a 2-week sample plan with one course and one book that you rename to fit your goal. Each item in Learn shows up on Today every day in the weeks you give it (for example "Weeks 1 to 2"). Then set your start date and daily start times.
 
 ## Install it
 
