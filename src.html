@@ -451,6 +451,11 @@ body.focusing .fdate{opacity:.4}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px;padding:26px 20px}.gauge{width:200px}.htx h2{margin-inline:auto}.hst div{padding:0 8px}#v-progress .calrow{grid-template-columns:minmax(0,1fr)}}
 /* pwa + onboarding */
 .pwa-only{display:none}
+.instb{border:0;border-radius:99px;padding:9px 16px;min-height:0;background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-right:8px;align-self:center}
+.instb:hover{filter:brightness(1.15)}
+#insd{max-width:420px}
+#insd ol{margin:12px 0 4px;padding-left:22px;display:grid;gap:10px;font-size:15px}
+#insd .shr{display:inline-block;width:18px;height:18px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html.pwa .pwa-only{display:block}
 html.pwa .desk-only{display:none}
 html.notpl .tpl-only{display:none!important}
@@ -513,7 +518,7 @@ body{padding-bottom:84px}
 <header class="top"><div class="topin">
 <a class="brand" href="#today"><i></i>Focus Desk</a>
 <nav class="tabs" aria-label="Sections" id="tabs"></nav>
-<div class="right"><a class="mini" id="mini" href="#today" aria-label="Timer running, go to Today"><b></b><span id="minit">25:00</span></a><button class="gear" id="openset" aria-label="Settings"><svg class="ic"><use href="#i-set"/></svg></button></div>
+<div class="right"><a class="mini" id="mini" href="#today" aria-label="Timer running, go to Today"><b></b><span id="minit">25:00</span></a><button type="button" class="instb pwa-only" id="instb" hidden>Install</button><button class="gear" id="openset" aria-label="Settings"><svg class="ic"><use href="#i-set"/></svg></button></div>
 </div></header>
 
 <!-- TODAY -->
@@ -636,6 +641,12 @@ body{padding-bottom:84px}
 <div class="dacts"><button type="button" data-close class="ghost">Cancel</button><button class="pri" id="cc_sub">Add course</button></div>
 </form></dialog>
 
+<dialog id="insd" aria-labelledby="insh"><form class="dlg" method="dialog">
+<h2 id="insh">Install Focus Desk</h2>
+<p class="small" style="margin:4px 0 0">It gets its own icon, opens full screen and works offline.</p>
+<ol><li>In Safari, tap the <b>Share</b> button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Open Focus Desk from your Home Screen.</li></ol>
+<div class="dacts"><button class="pri" style="width:100%">Got it</button></div>
+</form></dialog>
 <dialog id="obd" aria-labelledby="obt"><form class="dlg" id="obf">
 <div class="obh"><svg class="ob-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#f8d4b0" stroke-width="8"/><path d="M32 10a22 22 0 1 1-20.9 28.8" fill="none" stroke="#ff4d2d" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg><h2 id="obt">Welcome to Focus Desk</h2><p>A calm pomodoro timer with a plan behind it. Everything stays on this device.</p></div>
 <div class="obc" role="radiogroup" aria-label="How do you want to start?">
@@ -891,13 +902,14 @@ function init(){['start','wkt','wet'].forEach(id=>$(id).value=S[id]);$('tplon').
 let lastDay=tk(new Date());setInterval(()=>{const d=tk(new Date());if(d!==lastDay){lastDay=d;cur=null;sel=new Date();all()}},60e3);
 cur=null;
 /* pwa */
-let instEv=null;
+let instEv=window.__bip||null;
 function pwaNotify(body){if(!PWA||!('Notification' in window)||Notification.permission!=='granted'||!S.notif)return;try{navigator.serviceWorker.ready.then(r=>r.showNotification('Focus Desk',{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'focusdesk'})).catch(()=>{})}catch(e){}}
-function pwaStatus(){if(!PWA)return;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-$('pwainst').hidden=sa||!instEv;
+function pwaStatus(){if(!PWA)return;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('pwainst').hidden=sa||!instEv;$('instb').hidden=sa||!(instEv||ios);
 $('pwast').textContent=sa?'Installed. Focus Desk opens in its own window and works offline.':instEv?'Install it for its own icon and window. It works offline.':ios?'On iPhone or iPad: tap Share, then Add to Home Screen.':'Use your browser menu and choose Install app or Add to Home Screen.';
 const np=('Notification' in window)?Notification.permission:'unsupported';$('pwanot').hidden=np==='unsupported';$('pwanot').textContent=np==='granted'&&S.notif?'Timer notifications are on':np==='denied'?'Notifications are blocked in your browser settings':'Turn on timer notifications';$('pwanot').disabled=np==='denied'||(np==='granted'&&S.notif)}
 if(PWA){addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;pwaStatus()});addEventListener('appinstalled',()=>{instEv=null;pwaStatus();toast('Focus Desk installed')});
+$('instb').onclick=()=>{if(instEv)$('pwainst').onclick();else openD($('insd'))};
 $('pwainst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;pwaStatus()};
 $('pwanot').onclick=async()=>{try{const p=await Notification.requestPermission();S.notif=p==='granted';save();pwaStatus();if(S.notif)pwaNotify('Notifications are on. You will hear from me when a session ends.')}catch(e){toast('Notifications are not available here')}};
 $('dlb').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`focus-desk-backup-${tk(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);setMsg('Backup downloaded')};
@@ -909,6 +921,7 @@ $('obf').onsubmit=e=>{e.preventDefault();S.tpl=$('obf').querySelector('input[nam
 $('obd').addEventListener('cancel',e=>e.preventDefault());
 $('prhy').textContent=TPLN.rhythm;$('tplnm').textContent=TPLN.name.charAt(0).toLowerCase()+TPLN.name.slice(1)+` (${TPLN.weeks} weeks)`;$('obtn').textContent=TPLN.name;$('obtd').textContent=TPLN.desc;$('projh').textContent=TPLN.projH;$('projl').textContent=TPLN.projL;$('tt_t').placeholder=TPLN.taskPh;
 init();go();
+if(PWA)pwaStatus();
 if(PWA&&FIRST&&!S.onb){$('ob_s').value=tk(new Date());openD($('obd'))}
 try{if(window.lottie){corgi=lottie.loadAnimation({container:$('corgi'),renderer:'svg',loop:true,autoplay:false,animationData:JSON.parse($('corgidata').textContent)});
 corgi.addEventListener('DOMLoaded',()=>{try{corgi.goToAndStop(8,true);const sv=$('corgi').querySelector('svg'),b=sv.querySelector('g').getBBox(),px=b.width*.06,py=b.height*.06;if(b.width>0){sv.setAttribute('viewBox',`${b.x-px} ${b.y-py} ${b.width+2*px} ${b.height+2*py}`);sv.setAttribute('preserveAspectRatio','xMidYMax meet')}}catch(e){}draw()})}}catch(e){}

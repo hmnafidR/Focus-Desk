@@ -32,7 +32,7 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Focus Desk">
-<script>window.FD_PWA=true</script>
+<script>window.FD_PWA=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e})</script>
 '''
 assert html.count("<title>Focus Desk</title>") == 1
 html = html.replace("<title>Focus Desk</title>", "<title>Focus Desk</title>\n" + head)
