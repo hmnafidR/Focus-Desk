@@ -34,11 +34,12 @@ fit for anyone who finds busy productivity tools distracting.
 - A weekly ring gauge: sessions done out of sessions planned this week.
 - Day streak, best streak and completed days.
 - A month calendar that marks full and partial days. Tap a day to see or add its tasks.
-- A learning tracker that lists everything in Learn. Drag items to set priority, and drag a slider to set how far through each one you are.
+- A learning tracker that lists everything in Learn. Progress fills in by itself as you finish each item's daily sessions (an item set to weeks 1 to 2 is 14 sessions). Drag the slider to adjust it by hand at any time; later sessions keep adding on top. Drag items to set priority.
 
 **Learn**
 - Your learning list: courses, books, videos, articles or anything else, each with a type, author or teacher, link and progress.
 - Give an item weeks (for example "Weeks 1 to 2") and it appears on Today every day in those weeks. Leave weeks blank and it appears every day.
+- Unfinished items carry over: if the weeks pass before an item reaches 100%, it stays on Today, marked **Overdue**, until it is done. A finished item leaves Today from the next day and is marked **Done**.
 - Edit or remove any item. Removing shows an Undo.
 
 **App**

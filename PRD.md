@@ -100,7 +100,8 @@ Priority: **P0** = needed for the core experience · **P1** = important · **P2*
 | G2 | Day streak, best streak and number of completed days | P1 | ✅ |
 | G3 | Month calendar with full and partial markers; selecting a day shows and edits its tasks | P1 | ✅ |
 | G4 | Learning tracker listing everything in Learn (and saying so): drag (or arrow keys) to set priority, slider for % complete, edit button | P1 | ✅ |
-| G5 | Course progress is set by hand, independent of sessions logged | P1 | ✅ |
+| G5 | Progress fills in from sessions done on the item's daily task (sessions done ÷ one session per day in its weeks); the slider adjusts it by hand, and later sessions add on top of the adjustment. Items without weeks are tracked by hand only | P1 | ✅ |
+| G6 | Carry-over: an item still under 100% after its last week stays on Today ("Carried over from Weeks 1 to 2") and is marked Overdue in Learn and the tracker. At 100% it is marked Done and leaves Today from the next day; past days are not changed | P1 | ✅ |
 
 ### 6.4 Learn
 
@@ -153,7 +154,7 @@ Priority: **P0** = needed for the core experience · **P1** = important · **P2*
 **Reviewing progress**
 1. Progress → weekly ring and streaks at a glance.
 2. Tap a calendar day → see that day's tasks and add to them.
-3. Drag courses, books and other items to reorder priorities; slide to update % complete.
+3. Watch each item's % rise as its sessions are done; drag to reorder priorities, or slide to correct a % by hand.
 
 **Moving to a new device**
 1. Settings → **Download backup file** on the old device.
@@ -173,7 +174,7 @@ All state is one JSON object in `localStorage` (`focusdesk.v1`). Main fields:
 | `log` | Focus sessions logged per day |
 | `ct`, `rt` | One-off and repeating tasks the user added |
 | `ov` | Today-only edits and hides, keyed by date and task |
-| `cc`, `cov`, `cpr`, `co` | User learning items (with type and weeks), edits to or removals of sample items, % complete, priority order |
+| `cc`, `cov`, `cpr`, `cpo`, `co` | User learning items (with type and weeks), edits to or removals of sample items, manual %, manual adjustment on top of automatic progress (with the date it was set), priority order |
 | `notif` | Notification opt-in |
 
 The sample plan is static data in the app. Each day's list is computed from the Learn items and the user's tasks, never stored.
