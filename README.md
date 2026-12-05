@@ -1,19 +1,20 @@
 # Focus Desk
 
-**A calm pomodoro timer with a plan behind it.** Focus Desk combines a focus timer, a daily task list, a weekly planner and a course tracker in one installable web app. It works offline, and all your data stays on your device.
+**A calm pomodoro timer with a plan behind it.** Focus Desk combines a focus timer, a daily task list built from what you want to learn, and a progress tracker in one installable web app. It works offline, and all your data stays on your device.
 
 **Open the app:** https://hmnafidr.github.io/Focus-Desk/
 
 <p align="center">
-  <img src="screenshots/timer.jpg" width="240" alt="Focus timer with a ring, mode switch and a running corgi">
-  <img src="screenshots/tasks.jpg" width="240" alt="Today's tasks with session dots, times and edit buttons">
-  <img src="screenshots/progress.jpg" width="240" alt="Progress page with a weekly ring gauge and streaks">
+  <img src="screenshots/timer.jpg" width="200" alt="Focus timer with the date, a ring, mode switch and a running corgi">
+  <img src="screenshots/tasks.jpg" width="200" alt="Today's tasks: the course and the book from the Learn list">
+  <img src="screenshots/learn.jpg" width="200" alt="Learn list with a course and a book, each set to weeks 1 to 2">
+  <img src="screenshots/progress.jpg" width="200" alt="Progress page with a weekly ring gauge and streaks">
 </p>
 
 ## Why Focus Desk
 
 Most pomodoro apps are only a timer. Most planners never tell you what to do *right now*. Focus Desk connects the two:
-open it, see today's tasks, tap one, start the timer. Each finished session is logged against that task, so your daily
+add what you want to learn and for which weeks, and it shows up on Today every day in those weeks. Open the app, tap a task, start the timer. Each finished session is logged against that task, so your daily
 list, your weekly progress and your streaks all update on their own.
 
 The design is deliberately quiet: one primary action per screen, soft colours, large type and no clutter. That makes it a good
@@ -22,29 +23,31 @@ fit for anyone who finds busy productivity tools distracting.
 ## Features
 
 **Today**
-- One-off and repeating tasks, added with **+ Add**. Pick an item from your learning list and its name, link and category fill in.
-- Pomodoro timer with Focus, Short break and Long break modes (25 / 5 / 15 minutes by default, all adjustable).
-- Cycle dots that count down to the next long break, and a running total of focus time left today.
-- Today's task list. Each task shows its start time, number of sessions and a link to its course if it has one.
-- Tap a task to focus on it. Tick it off when done, or edit it just for today.
+- Today's date, a Pomodoro timer with Focus, Short break and Long break modes (25 / 5 / 15 minutes by default, all adjustable), and the focus time left today.
+- Today's tasks come from your Learn list: each item shows every day in the weeks you give it, as one 25-minute session (change it for any day with the pencil).
+- Add one-off or repeating tasks with **+ Add**. Pick an item from your learning list and its name, link and category fill in.
+- Tap a task to focus on it. Tick it off when done, or edit or remove it just for today.
+- A calm running screen: while the timer runs, only the ring, the time, the task and the controls stay on screen, and the other tabs are locked until you pause.
 - An animated corgi keeps you company while the timer runs.
 
 **Progress**
 - A weekly ring gauge: sessions done out of sessions planned this week.
 - Day streak, best streak and completed days.
 - A month calendar that marks full and partial days. Tap a day to see or add its tasks.
-- A learning tracker. Drag courses, books and videos to set priority, and drag a slider to set how far through each one you are.
+- A learning tracker that lists everything in Learn. Drag items to set priority, and drag a slider to set how far through each one you are.
 
 **Learn**
 - Your learning list: courses, books, videos, articles or anything else, each with a type, author or teacher, link and progress.
-- Pick an item when adding a task and its name, link and category fill in.
+- Give an item weeks (for example "Weeks 1 to 2") and it appears on Today every day in those weeks. Leave weeks blank and it appears every day.
+- Edit or remove any item. Removing shows an Undo.
 
 **App**
 - **Installable** on Android, iPhone, iPad, Windows, macOS and ChromeOS, with its own icon and window.
 - **Works offline** once opened. A service worker caches the app and its font.
+- **Light and dark mode:** follows your device, or pick Light or Dark in Settings → Appearance.
 - **Notifications** when a focus session or break ends (after you allow them).
 - **Backup** to a file and restore from a file, or copy and paste a backup as text.
-- **First-run setup:** start blank, or start from a 2-week sample plan with one course and one book that you rename to fit your goal. Each item in Learn shows up on Today every day in the weeks you give it (for example "Weeks 1 to 2"). Then set your start date and daily start times.
+- **First-run setup:** start blank, or start from a 2-week sample plan with one course and one book that you rename to fit your goal. Then set your start date and daily start times.
 
 ## Install it
 
@@ -74,7 +77,7 @@ review it in a browser preview at phone and desktop sizes, then refine.
 
 - **UI:** semantic HTML, CSS custom properties for the palette, CSS grid and flexbox, and native `<dialog>` for sheets.
 - **State:** a single JavaScript object, saved as JSON to `localStorage` on every change. On load, older saved data is upgraded to the current shape.
-- **Planning:** the template plan is plain data in `plan/sample.js` (phases, days, sessions, categories, learning items). Each day's list is computed by combining the template with your one-off tasks, repeating tasks and edits for that day. Swap in your own plan file to ship a different template.
+- **Planning:** the sample plan is plain data in `plan/sample.js` (learning items with their weeks, categories, notes). Each day's list is computed from the Learn items whose weeks include that day, plus your one-off tasks, repeating tasks and edits for that day. Swap in your own plan file to ship a different starting plan.
 - **Animation:** a Lottie corgi, rendered by `lottie_light`. The animation JSON is inlined at build time.
 - **PWA:** a web app manifest, generated icons and a small service worker. The page is fetched from the network first, so updates arrive quickly; the font, library and icons are served from the cache first.
 
@@ -86,18 +89,19 @@ review it in a browser preview at phone and desktop sizes, then refine.
 | `tools/build_pwa.py` | `docs/` | This installable web app, served by GitHub Pages |
 
 `build_pwa.py` inlines the animation, adds the manifest and service worker, generates the icons with Pillow and sets
-`window.FD_PWA = true`. That flag turns on the first-run setup, the Install button, notifications and file backup.
+`window.FD_PWA = true`. That flag turns on the first-run setup, the Install button, notifications and file backup, and builds each day's tasks from the Learn list.
 
 **Change history.** Each design iteration was applied as a small Python patch script that makes exact, asserted text
 replacements to `src.html`, so every change was reviewable and repeatable. In order, the iterations added task
-editing, course auto-fill, a timer fix, the course tracker, three Progress page redesigns, and finally the PWA.
+editing, course auto-fill, a timer fix, the course tracker, three Progress page redesigns, the PWA, light and dark mode,
+a distraction-free running screen, a broader Learn list, days built from the Learn list, and the Outfit typeface.
 
 ## Project layout
 
 | Path | What it is |
 | --- | --- |
 | `src.html` | **The source.** HTML, CSS and JS in one file, with `__PLAN__` and `__CORGI__` placeholders filled in at build time. |
-| `plan/sample.js` | The sample plan template: placeholder phases, daily tasks and learning items. |
+| `plan/sample.js` | The sample plan: one course and one book for weeks 1 to 2, plus categories and notes. |
 | `corgi.json` | The corgi Lottie animation. |
 | `docs/` | The built web app that GitHub Pages serves. Generated. |
 | `tools/build.py`, `tools/build_pwa.py` | Build scripts. |
