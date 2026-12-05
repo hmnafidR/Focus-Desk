@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Focus Desk">
 <script>window.FD_PWA=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e})</script>
 
+<script>try{const t=(JSON.parse(localStorage.getItem('focusdesk.v1')||'{}')).theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -461,7 +462,7 @@ body.focusing .fdate{opacity:.4}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px;padding:26px 20px}.gauge{width:200px}.htx h2{margin-inline:auto}.hst div{padding:0 8px}#v-progress .calrow{grid-template-columns:minmax(0,1fr)}}
 /* pwa + onboarding */
 .pwa-only{display:none}
-.instb{border:0;border-radius:99px;padding:9px 16px;min-height:0;background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-right:8px;align-self:center}
+.instb{border:0;border-radius:99px;padding:9px 16px;min-height:0;background:var(--coral);color:#fff;box-shadow:0 6px 14px -8px rgb(255 77 45/.9);font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-right:8px;align-self:center}
 .instb:hover{filter:brightness(1.15)}
 #insd{max-width:420px}
 #insd ol{margin:12px 0 4px;padding-left:22px;display:grid;gap:10px;font-size:15px}
@@ -594,6 +595,7 @@ body{padding-bottom:84px}
 <dialog id="setd" aria-labelledby="seth"><form method="dialog" class="dlg" id="setf">
 <div class="mh"><h2 id="seth" style="margin:0">Settings</h2><button value="close" class="icb" aria-label="Close settings">×</button></div>
 <p class="small" style="margin:-6px 0 0">Changes save as soon as you make them. <b id="setmsg" style="color:var(--coral)"></b></p>
+<div><h3>Appearance</h3><div class="seg" id="thm" role="group" aria-label="Appearance" style="margin:8px 0 0;max-width:none"><button type="button" data-th="system" aria-pressed="true">System</button><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button></div></div>
 <div><h3>Plan</h3><div class="fields" style="margin-top:8px">
 <label for="start">Plan started<input type="date" id="start"></label>
 <label for="wkt">Weekday start<input type="time" id="wkt"></label>
@@ -937,7 +939,7 @@ if(desk?.fs){try{const st=await desk.permissions.state();notifOn=st.notification
 setDeskStatus()})();
 
 function all(){renderToday();renderStatic();renderCal();draw()}
-function init(){['start','wkt','wet'].forEach(id=>$(id).value=S[id]);$('tplon').checked=TPL();['f','s','l'].forEach(k=>$('m'+k).value=S.set[k]);if(!run)left=dur(mode);all()}
+function init(){['start','wkt','wet'].forEach(id=>$(id).value=S[id]);$('tplon').checked=TPL();applyTheme();['f','s','l'].forEach(k=>$('m'+k).value=S.set[k]);if(!run)left=dur(mode);all()}
 let lastDay=tk(new Date());setInterval(()=>{const d=tk(new Date());if(d!==lastDay){lastDay=d;cur=null;sel=new Date();all()}},60e3);
 cur=null;
 /* pwa */
@@ -959,6 +961,13 @@ $('tplon').onchange=e=>{S.tpl=e.target.checked;cur=null;save();all();setMsg(S.tp
 $('obf').onsubmit=e=>{e.preventDefault();S.tpl=$('obf').querySelector('input[name=obp]:checked').value==='tpl';S.start=$('ob_s').value||tk(new Date());S.wkt=$('ob_wk').value||'18:45';S.wet=$('ob_we').value||'10:00';S.su=1;S.onb=1;cur=null;save();closeD($('obd'));init();toast('You are all set')};
 $('obd').addEventListener('cancel',e=>e.preventDefault());
 $('prhy').textContent=TPLN.rhythm;$('tplnm').textContent=TPLN.name.charAt(0).toLowerCase()+TPLN.name.slice(1)+` (${TPLN.weeks} weeks)`;$('obtn').textContent=TPLN.name;$('obtd').textContent=TPLN.desc;$('projh').textContent=TPLN.projH;$('projl').textContent=TPLN.projL;$('tt_t').placeholder=TPLN.taskPh;
+/* theme */
+function applyTheme(){const t=S.theme==='light'||S.theme==='dark'?S.theme:'system',r=document.documentElement;if(t==='system')delete r.dataset.theme;else r.dataset.theme=t;
+document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));
+const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=dark?'#15110e':'#fdf4eb')}
+$('thm').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;save();applyTheme();setMsg(b.textContent+' appearance saved')};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+applyTheme();
 init();go();
 if(PWA)pwaStatus();
 if(PWA&&FIRST&&!S.onb){$('ob_s').value=tk(new Date());openD($('obd'))}
