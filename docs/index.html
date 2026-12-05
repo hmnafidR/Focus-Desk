@@ -192,6 +192,7 @@ textarea{resize:vertical;line-height:1.5}
 .steps input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--coral)}
 .steps input:checked+span{text-decoration:line-through;color:var(--mute)}
 .pj .s{font-size:14px;color:var(--mute)}
+.pjr{display:flex;align-items:center;gap:10px}
 .pj .d{font-size:14px;background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:10px}
 
 /* add task / course */
@@ -654,6 +655,17 @@ body{padding-bottom:84px}
 <div class="dacts"><button type="button" class="del" id="tt_del" hidden>Delete</button><button type="button" data-close class="ghost">Cancel</button><button class="pri" id="tt_sub">Add task</button></div>
 </form></dialog>
 
+<dialog id="pjd" aria-labelledby="pjh"><form class="dlg" id="pjf">
+<div class="mh"><h2 id="pjh" style="margin:0">Edit project</h2><button type="button" class="icb" data-close aria-label="Close">×</button></div>
+<div class="fields">
+<label class="wide" for="pj_n">Name<input id="pj_n" required maxlength="90"></label>
+<label for="pj_w">Weeks<input id="pj_w" maxlength="60" placeholder="e.g. Weeks 2 to 4"></label>
+<label for="pj_s">Stack<input id="pj_s" maxlength="160" placeholder="Tools you will use"></label>
+<label class="wide" for="pj_st">Steps, one per line<textarea id="pj_st" rows="6"></textarea></label>
+<label class="wide" for="pj_d">Done when<input id="pj_d" maxlength="240"></label>
+</div>
+<div class="dacts"><button type="button" class="ghost dlrm" id="pj_rm">Delete</button><button type="button" data-close class="ghost">Cancel</button><button class="pri">Save</button></div>
+</form></dialog>
 <dialog id="crsd" aria-labelledby="cdh"><form class="dlg" id="crsf">
 <div class="mh"><h2 id="cdh" style="margin:0">Add a course</h2><button type="button" class="icb" data-close aria-label="Close">×</button></div>
 <div class="fields">
@@ -734,7 +746,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PWA=!!window.FD_PWA,FIRST=!localStorage.getItem('focusdesk.v1');if(PWA)document.documentElement.classList.add('pwa');
 let S={start:PWA?tk(new Date()):'2026-12-05',wkt:'18:45',wet:'10:00',set:{f:25,s:5,l:15},notes:NOTES,done:{},log:{},tp:{},jr:{},pj:{},ct:{},rt:[],cc:[]};
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const fix=()=>{for(const k of ['jr','pj','ct','done','log','tp','ms','ov','cov','cpr'])S[k]=S[k]&&typeof S[k]==='object'?S[k]:{};for(const k of ['rt','cc','notes','cat','co'])S[k]=Array.isArray(S[k])?S[k]:[];if(!PWA&&!S.su&&!(S.start>='2026-12-05'))S.start='2026-12-05'};fix();
+const fix=()=>{for(const k of ['jr','pj','ct','done','log','tp','ms','ov','cov','cpr','pov'])S[k]=S[k]&&typeof S[k]==='object'?S[k]:{};for(const k of ['rt','cc','notes','cat','co'])S[k]=Array.isArray(S[k])?S[k]:[];if(!PWA&&!S.su&&!(S.start>='2026-12-05'))S.start='2026-12-05'};fix();
 let desk=null,fileOn=false,notifOn=false,ft=null,undoFn=null;
 const FDIR='~/FocusDesk',FILE='~/FocusDesk/focusdesk-data.json';
 const save=()=>{S.saved=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(fileOn)queueFile()};
@@ -860,8 +872,13 @@ renderProj();
 }
 $('pseg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('#pseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.pp').forEach(x=>x.hidden=x.id!=='pp-'+b.dataset.p)};
 $('week').onclick=e=>{const b=e.target.closest('[data-go]');if(b){sel=pd(b.dataset.go);view=new Date(sel.getFullYear(),sel.getMonth(),1);location.hash='progress'}};
-function renderProj(){$('projs').innerHTML=PROJ.map((p,i)=>{const dn=p.st.filter((_,j)=>S.pj[i+'-'+j]).length;return `<div class="card pj"><div class="mh"><span class="wk" style="color:var(--coral)">${esc(p.w)}</span><span class="small">${dn}/${p.st.length} steps</span></div><h3 style="margin-top:4px">${esc(p.n)}</h3><div class="pb"><i style="width:${dn/p.st.length*100}%"></i></div><ul class="steps">${p.st.map((x,j)=>`<li><label><input type="checkbox" data-pj="${i}-${j}" ${S.pj[i+'-'+j]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul><div class="s"><b>Stack:</b> ${esc(p.s)}</div><div class="d"><b>Done when:</b> ${esc(p.d)}</div></div>`}).join('')}
+const projs=()=>PROJ.map((p,i)=>({...p,...(S.pov[i]||{}),i})).filter(p=>!p.hide);
+function renderProj(){const L=projs();$('projs').innerHTML=L.length?L.map(p=>{const i=p.i,dn=p.st.filter((_,j)=>S.pj[i+'-'+j]).length;return `<div class="card pj"><div class="mh"><span class="wk" style="color:var(--coral)">${esc(p.w)}</span><span class="pjr"><span class="small">${dn}/${p.st.length} steps</span><button type="button" class="ghost rmc" data-epj="${i}">Edit</button></span></div><h3 style="margin-top:4px">${esc(p.n)}</h3><div class="pb"><i style="width:${p.st.length?dn/p.st.length*100:0}%"></i></div><ul class="steps">${p.st.map((x,j)=>`<li><label><input type="checkbox" data-pj="${i}-${j}" ${S.pj[i+'-'+j]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>${p.s?`<div class="s"><b>Stack:</b> ${esc(p.s)}</div>`:''}${p.d?`<div class="d"><b>Done when:</b> ${esc(p.d)}</div>`:''}</div>`}).join(''):'<p class="small">No projects. Deleted projects can come back with Undo right after deleting.</p>'}
 $('projs').onchange=e=>{const c=e.target.closest('[data-pj]');if(c){S.pj[c.dataset.pj]=c.checked;save();renderProj()}};
+let pedit=null;
+$('projs').onclick=e=>{const b=e.target.closest('[data-epj]');if(!b)return;const p=projs().find(x=>x.i===+b.dataset.epj);if(!p)return;pedit=p.i;$('pj_n').value=p.n||'';$('pj_w').value=p.w||'';$('pj_s').value=p.s||'';$('pj_st').value=(p.st||[]).join('\n');$('pj_d').value=p.d||'';openD($('pjd'));$('pj_n').focus()};
+$('pjf').onsubmit=e=>{e.preventDefault();if(pedit===null)return;const n=$('pj_n').value.trim();if(!n)return;S.pov[pedit]={n,w:$('pj_w').value.trim(),s:$('pj_s').value.trim(),d:$('pj_d').value.trim(),st:$('pj_st').value.split('\n').map(x=>x.trim()).filter(Boolean)};pedit=null;save();closeD($('pjd'));renderProj();toast('Project updated')};
+$('pj_rm').onclick=()=>{if(pedit===null)return;const i=pedit,prev=S.pov[i],n=$('pj_n').value.trim()||'Project';pedit=null;closeD($('pjd'));S.pov[i]={...(prev||{}),hide:1};undoFn=()=>{if(prev)S.pov[i]=prev;else delete S.pov[i]};save();renderProj();toast(n+' deleted',1)};
 
 /* timer */
 const dur=m=>S.set[m]*60e3;
