@@ -5,10 +5,11 @@
 **Open the app:** https://hmnafidr.github.io/Focus-Desk/
 
 <p align="center">
-  <img src="screenshots/timer.jpg" width="200" alt="Focus timer with the date, a ring, mode switch and a running corgi">
-  <img src="screenshots/tasks.jpg" width="200" alt="Today's tasks: the course and the book from the Learn list">
-  <img src="screenshots/learn.jpg" width="200" alt="Learn list with a course and a book, each set to weeks 1 to 2">
-  <img src="screenshots/progress.jpg" width="200" alt="Progress page with a weekly ring gauge and streaks">
+  <img src="screenshots/timer.jpg" width="170" alt="Today: the date, the focus ring with the chosen task, the corgi and the controls">
+  <img src="screenshots/focus-dark.jpg" width="170" alt="Dark mode while the timer runs: only the ring, the task and the controls">
+  <img src="screenshots/tasks.jpg" width="170" alt="Today's tasks: Course done for the day, Book selected as the focus">
+  <img src="screenshots/progress.jpg" width="170" alt="Progress: today's sessions and the learning tracker with Course at 7%">
+  <img src="screenshots/learn.jpg" width="170" alt="Learn list with a course and a book, each set to weeks 1 to 2">
 </p>
 
 ## Why Focus Desk
@@ -66,7 +67,8 @@ fit for anyone who finds busy productivity tools distracting.
 | iPhone / iPad (Safari) | Open the link, tap **Share**, then **Add to Home Screen**. |
 | Windows / macOS (Chrome, Edge) | Click the install icon in the address bar, or use **Settings → App → Install Focus Desk**. |
 
-On iPhone and iPad, notifications need iOS 16.4 or later and the app added to the Home Screen. iOS pauses web apps
+**Supported browsers.** Current Chrome, Edge, Firefox and Samsung Internet, and Safari on iOS/iPadOS 16 or later
+(older Safari without `light-dark()` gets the same colours through a fallback). On iPhone and iPad, notifications need iOS 16.4 or later and the app added to the Home Screen. iOS pauses web apps
 in the background, so a notification may only appear when you reopen the app. The timer itself is always correct,
 because it counts from a saved end time rather than ticking in the background.
 
@@ -103,7 +105,8 @@ review it in a browser preview at phone and desktop sizes, then refine.
 **Change history.** Each design iteration was applied as a small Python patch script that makes exact, asserted text
 replacements to `src.html`, so every change was reviewable and repeatable. In order, the iterations added task
 editing, course auto-fill, a timer fix, the course tracker, three Progress page redesigns, the PWA, light and dark mode,
-a distraction-free running screen, a broader Learn list, days built from the Learn list, the Outfit typeface, and automatic learning progress with carry-over.
+a distraction-free running screen, a broader Learn list, days built from the Learn list, the Outfit typeface, automatic learning progress
+with carry-over, and fixes from a regression pass on desktop, Android and iOS screen sizes.
 
 ## Project layout
 
@@ -114,6 +117,7 @@ a distraction-free running screen, a broader Learn list, days built from the Lea
 | `corgi.json` | The corgi Lottie animation. |
 | `docs/` | The built web app that GitHub Pages serves. Generated. |
 | `tools/build.py`, `tools/build_pwa.py` | Build scripts. |
+| `tools/regress.js` | Regression checks, run in the browser console. |
 | `PRD.md` | Product requirements document. |
 | `screenshots/` | Images used in this README. |
 
@@ -128,6 +132,27 @@ python -m http.server 8765         # then open http://localhost:8765/docs/
 
 Edit `src.html`, rebuild, check it in the browser, then commit and push. GitHub Pages redeploys `docs/` from `main`.
 Service workers only run on `localhost` or HTTPS.
+
+## Testing
+
+`tools/regress.js` is a regression script that drives the real app from a clean install: first-run setup, Today,
+the timer (including a finished session and locked tabs), automatic and manual learning progress, adding and removing
+Learn items with Undo, carry-over and Done, appearance, and the offline cache and manifest. It also checks that nothing
+overflows the screen and that the selected task row keeps its full width.
+
+With the local server running, open `http://localhost:8765/docs/` in a fresh profile and run this in the console:
+
+```js
+eval(await (await fetch('/tools/regress.js')).text());
+for (const s of ['onboard','todayPage','timer','progress','learn','theme','carry','tomorrow']) console.log(await RT[s]());
+// after a reload, once the service worker is in control:
+eval(await (await fetch('/tools/regress.js')).text()); console.log(await RT.offline());
+```
+
+Last full pass: about 60 checks each at desktop (1280×800), Android phones (375×812, 412×915 dark), iPhone SE, 15 and
+Pro Max (375×667, 390×844, 430×932) and iPad (820×1180, 1024×1366), all passing, plus a smoke test of the live site.
+These runs use Chromium at each screen size; Safari support is checked in code (see Supported browsers), so a quick
+check on a real iPhone is still worthwhile after larger changes.
 
 ## Credits
 
