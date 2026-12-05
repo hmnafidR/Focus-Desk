@@ -318,7 +318,7 @@ dialog::backdrop{background:rgb(8 9 16/.45)}
 body.locked .tasks{display:none}
 #fdate,#modes,#fses,#on{transition:opacity .3s,visibility .3s}
 body.locked #fdate,body.locked #modes,body.locked #fses,body.locked #on.none{visibility:hidden;opacity:0}
-body.locked #cyc,body.locked #dayline{display:none}
+body.locked #dayline{display:none}
 .tasks{transition:opacity .3s}
 .topin{transition:opacity .4s}
 body.locked .topin{opacity:.3}
@@ -544,7 +544,7 @@ body{padding-bottom:84px}
 <div class="read"><div class="ftime" id="time">25:00</div><button class="ftask" id="on">Choose a task</button><div class="fses" id="fses"></div></div></div>
 <div class="track" aria-hidden="true"><div class="corgi" id="corgi"></div></div>
 <div class="fctl"><button class="sml" id="reset" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><button class="big" id="go" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button><button class="sml" id="skip" aria-label="Skip to the next session"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6z"/><path d="M18 6v12"/></svg></button></div>
-<div class="cyc" id="cyc"></div>
+
 <div class="fmeta" id="dayline"></div>
 </div>
 <section class="card tasks" id="tasksec">
@@ -821,7 +821,7 @@ const a=2*Math.PI*r-Math.PI/2;$('knob').setAttribute('cx',100+86*Math.cos(a));$(
 $('corgi').style.setProperty('--p',r.toFixed(4));
 document.title=run?`${txt} · Focus Desk`:'Focus Desk';
 document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-const c=cyc%4;$('cyc').innerHTML=`<span>Cycle</span>${[0,1,2,3].map(i=>`<i class="${i<c?'f':''}"></i>`).join('')}<span>${c}/4 to long break</span>`;
+
 if(corgi){const want=run&&route==='today'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(want&&corgi.isPaused)corgi.play();if(!want&&!corgi.isPaused)corgi.pause()}
 }
 function beep(){if(!actx)return;try{[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.25);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
