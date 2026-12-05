@@ -47,7 +47,7 @@ People who use timers to focus face a gap between *planning* and *doing*:
 
 | Persona | Need | How Focus Desk helps |
 | --- | --- | --- |
-| **The self-directed learner**: working through online courses alongside a job | A daily study rhythm and visible progress across several courses | Course list with links, a priority order and a progress slider for each course; tasks linked to courses; weekly ring gauge |
+| **The self-directed learner**: working through online courses alongside a job | A daily study rhythm and visible progress across several courses | Learning list (courses, books, videos, articles) with links, a priority order and a progress slider for each course; tasks linked to courses; weekly ring gauge |
 | **The easily distracted professional** | Fewer decisions and fewer visual triggers while working | One primary action per screen, a large timer and a quiet palette; tasks hide while focusing |
 | **The student** | Short, repeatable study blocks and a sense of momentum | Pomodoro cycles, day streaks, and a calendar of full and partial days |
 | **The privacy-conscious user** | Productivity tooling without accounts or tracking | Local-only storage, no sign-up, works offline |
@@ -104,14 +104,14 @@ Priority: **P0** = needed for the core experience · **P1** = important · **P2*
 
 | ID | Requirement | Priority | Status |
 | --- | --- | --- | --- |
-| L1 | Course list with links; add, edit and remove the user's own courses; edit template courses | P1 | ✅ |
-| L2 | Portfolio project briefs shown when the template is on | P2 | ✅ |
+| L1 | Learning list of courses, books, videos, articles and other items, each with a type, author or teacher, link and category; add, edit and remove items; edit template items | P1 | ✅ |
+| L2 | Project briefs, shown only when the active template defines projects (the public sample plan has none) | P2 | ✅ |
 
 ### 6.5 Setup, settings and data
 
 | ID | Requirement | Priority | Status |
 | --- | --- | --- | --- |
-| S1 | First-run setup: choose **Start blank** or the **8-week sample plan** (placeholder courses, tasks and projects), then set the start date and weekday/weekend start times | P0 | ✅ |
+| S1 | First-run setup: choose **Start blank** or the **8-week sample plan** (placeholder courses, books and daily tasks), then set the start date and weekday/weekend start times | P0 | ✅ |
 | S2 | Settings save as soon as they change, with visible confirmation | P0 | ✅ |
 | S3 | Template can be turned on or off later without losing the user's own tasks and courses | P1 | ✅ |
 | S4 | Backup: download to a file, restore from a file, and copy/paste as text | P0 | ✅ |
@@ -145,7 +145,7 @@ Priority: **P0** = needed for the core experience · **P1** = important · **P2*
 **Reviewing progress**
 1. Progress → weekly ring and streaks at a glance.
 2. Tap a calendar day → see that day's tasks and add to them.
-3. Drag courses to reorder priorities; slide to update % complete.
+3. Drag courses, books and other items to reorder priorities; slide to update % complete.
 
 **Moving to a new device**
 1. Settings → **Download backup file** on the old device.
@@ -164,7 +164,7 @@ All state is one JSON object in `localStorage` (`focusdesk.v1`). Main fields:
 | `log` | Focus sessions logged per day |
 | `ct`, `rt` | One-off and repeating tasks the user added |
 | `ov` | Today-only edits and hides, keyed by date and task |
-| `cc`, `cov`, `cpr`, `co` | User courses, edits to template courses, course % complete, course order |
+| `cc`, `cov`, `cpr`, `co` | User learning items (with type), edits to template items, % complete, priority order |
 | `notif` | Notification opt-in |
 
 The template plan is static data in the app. Each day's list is computed, never stored.

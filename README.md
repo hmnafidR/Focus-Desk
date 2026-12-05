@@ -32,21 +32,22 @@ fit for anyone who finds busy productivity tools distracting.
 - A weekly ring gauge: sessions done out of sessions planned this week.
 - Day streak, best streak and completed days.
 - A month calendar that marks full and partial days. Tap a day to see or add its tasks.
-- A course tracker. Drag courses to set priority and drag a slider to set how far through each one you are.
+- A learning tracker. Drag courses, books and videos to set priority, and drag a slider to set how far through each one you are.
 
 **Plan**
 - A week view of every planned task, plus a roadmap view when the built-in template is on.
 - One-off and repeating tasks. Pick a course when adding a task and its name, link and category fill in automatically.
 
 **Learn**
-- Your course list with links, editable details and progress.
+- Your learning list: courses, books, videos, articles or anything else, each with a type, author or teacher, link and progress.
+- Pick an item when adding a task and its name, link and category fill in.
 
 **App**
 - **Installable** on Android, iPhone, iPad, Windows, macOS and ChromeOS, with its own icon and window.
 - **Works offline** once opened. A service worker caches the app and its font.
 - **Notifications** when a focus session or break ends (after you allow them).
 - **Backup** to a file and restore from a file, or copy and paste a backup as text.
-- **First-run setup:** start blank, or start from an 8-week sample plan with placeholder courses and tasks that you rename to fit your goal. Then set your start date and daily start times.
+- **First-run setup:** start blank, or start from an 8-week sample plan with placeholder courses, books and tasks that you rename to fit your goal. Then set your start date and daily start times.
 
 ## Install it
 
@@ -76,7 +77,7 @@ review it in a browser preview at phone and desktop sizes, then refine.
 
 - **UI:** semantic HTML, CSS custom properties for the palette, CSS grid and flexbox, and native `<dialog>` for sheets.
 - **State:** a single JavaScript object, saved as JSON to `localStorage` on every change. On load, older saved data is upgraded to the current shape.
-- **Planning:** the template plan is plain data in `plan/sample.js` (phases, days, sessions, categories, courses, projects). Each day's list is computed by combining the template with your one-off tasks, repeating tasks and edits for that day. Swap in your own plan file to ship a different template.
+- **Planning:** the template plan is plain data in `plan/sample.js` (phases, days, sessions, categories, learning items). Each day's list is computed by combining the template with your one-off tasks, repeating tasks and edits for that day. Swap in your own plan file to ship a different template.
 - **Animation:** a Lottie corgi, rendered by `lottie_light`. The animation JSON is inlined at build time.
 - **PWA:** a web app manifest, generated icons and a small service worker. The page is fetched from the network first, so updates arrive quickly; the font, library and icons are served from the cache first.
 
@@ -99,7 +100,7 @@ editing, course auto-fill, a timer fix, the course tracker, three Progress page 
 | Path | What it is |
 | --- | --- |
 | `src.html` | **The source.** HTML, CSS and JS in one file, with `__PLAN__` and `__CORGI__` placeholders filled in at build time. |
-| `plan/sample.js` | The sample plan template: placeholder phases, daily tasks, courses and projects. |
+| `plan/sample.js` | The sample plan template: placeholder phases, daily tasks and learning items. |
 | `corgi.json` | The corgi Lottie animation. |
 | `docs/` | The built web app that GitHub Pages serves. Generated. |
 | `tools/build.py`, `tools/build_pwa.py` | Build scripts. |
