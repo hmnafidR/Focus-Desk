@@ -15,7 +15,7 @@
    COLOUR peach cream ground, white cards, coral #ff4d2d accent, peach #f8d4b0 support, near-black #080910 tiles
    TYPE Plus Jakarta Sans throughout, 800 for figures and titles
    LAYOUT desktop: sticky top bar with tabs, one view at a time; phone: bottom tab bar like a native app */
-:root{color-scheme:light dark;--bg:light-dark(#fdf4eb,#15110e);--card:light-dark(#ffffff,#211b17);--ink:light-dark(#080910,#fdf4eb);--mute:light-dark(#6f6a6b,#b1aaaa);--soft:light-dark(#fbe9d8,#3a2c22);--peach:light-dark(#f8d4b0,#6b4a33);--coral:#ff4d2d;--line:light-dark(#efe6dc,#352c26);--tile:light-dark(#080910,#fdf4eb);--tileink:light-dark(#ffffff,#080910);--bar:light-dark(rgb(253 244 235/.86),rgb(21 17 14/.86))}
+:root{color-scheme:light dark;--bg:light-dark(#fdf4eb,#15110e);--card:light-dark(#ffffff,#211b17);--ink:light-dark(#080910,#fdf4eb);--mute:light-dark(#6f6a6b,#b1aaaa);--soft:light-dark(#fbe9d8,#3a2c22);--peach:light-dark(#f8d4b0,#6b4a33);--coral:#ff4d2d;--line:light-dark(#efe6dc,#352c26);--tile:light-dark(#080910,#fdf4eb);--tileink:light-dark(#ffffff,#080910);--bar:light-dark(#fdf4eb,#15110e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -313,10 +313,14 @@ dialog::backdrop{background:rgb(8 9 16/.45)}
 .jlink{display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--coral);text-decoration:none;font-size:15px;padding:8px}
 body.focusing .tasks{visibility:hidden;opacity:0;pointer-events:none}
 .tasks{transition:opacity .3s}
-body.focusing .top{opacity:.3;transition:opacity .4s}
-body.focusing .top:hover,body.focusing .top:focus-within{opacity:1}
+.topin{transition:opacity .4s}
+body.focusing .topin{opacity:.3}
+body.focusing .top:hover .topin,body.focusing .top:focus-within .topin{opacity:1}
 body.focusing .fdate{opacity:.4}
-@media(max-width:760px){body.focusing .btab{opacity:.3}.fctl{gap:22px}}
+@media(max-width:760px){.fctl{gap:22px}}
+/* tabs locked while the timer runs */
+body.locked .btab a:not([aria-current=page]),body.locked .tabs a:not([aria-current=page]){opacity:.35;cursor:not-allowed}
+body.locked .btab a:not([aria-current=page]):hover,body.locked .tabs a:not([aria-current=page]):hover{color:var(--mute)}
 /* progress v5 */
 .pcol{display:grid;gap:20px}
 .dlist{display:grid;gap:2px;max-height:min(70vh,640px);overflow:auto;margin-top:8px}
@@ -714,12 +718,13 @@ function best(){let b=0,c=0,x=pd(S.start),now=new Date(),i=0;while(x<=now&&i<400
 /* routing */
 const tabHtml=TABS.map(([id,l,ic])=>`<a href="#${id}" data-t="${id}"><svg class="ic"><use href="#${ic}"/></svg><span>${l}</span></a>`).join('');
 $('tabs').innerHTML=tabHtml;$('btab').innerHTML=tabHtml;
-function go(){let h=location.hash.slice(1);if(h==='calendar')h='progress';route=TABS.some(t=>t[0]===h)?h:'today';
+function go(){let h=location.hash.slice(1);if(h==='calendar')h='progress';route=TABS.some(t=>t[0]===h)?h:'today';if(run&&route!=='today'){route='today';history.replaceState(null,'','#today');toast('Pause the timer to switch tabs')}
 document.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.v!==route);
 document.querySelectorAll('[data-t]').forEach(a=>a.dataset.t===route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(route==='progress')renderCal();
 scrollTo(0,0);draw()}
 addEventListener('hashchange',go);
+document.addEventListener('click',e=>{if(!run)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1).split('?')[0];if(TABS.some(t=>t[0]===h)&&h!=='today'||h==='calendar'){e.preventDefault();toast('Pause the timer to switch tabs')}},true);
 document.querySelectorAll('.subnav').forEach(n=>n.onclick=e=>{const a=e.target.closest('[data-s]');if(a){e.preventDefault();$(a.dataset.s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 
 /* today */
@@ -801,7 +806,7 @@ const dur=m=>S.set[m]*60e3;
 function draw(){
 const ms=run?Math.max(0,end-Date.now()):left,s=Math.ceil(ms/1e3),txt=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`,r=ms/dur(mode);
 $('time').textContent=txt;$('minit').textContent=(mode==='f'?'':'Break ')+txt;$('mini').classList.toggle('on',run&&route!=='today');
-if($('go').dataset.st!==String(run))$('go').dataset.st=run,$('go').innerHTML=run?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg>':'<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\"/></svg>';$('go').setAttribute('aria-label',run?'Pause':(left<dur(mode)?'Resume':mode==='f'?'Start focus':'Start break'));document.body.classList.toggle('focusing',run&&mode==='f');
+if($('go').dataset.st!==String(run))$('go').dataset.st=run,$('go').innerHTML=run?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg>':'<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z\"/></svg>';$('go').setAttribute('aria-label',run?'Pause':(left<dur(mode)?'Resume':mode==='f'?'Start focus':'Start break'));document.body.classList.toggle('focusing',run&&mode==='f');document.body.classList.toggle('locked',run);
 const L=2*Math.PI*86;$('ring').style.strokeDasharray=`${L*r} ${L}`;
 const a=2*Math.PI*r-Math.PI/2;$('knob').setAttribute('cx',100+86*Math.cos(a));$('knob').setAttribute('cy',100+86*Math.sin(a));
 $('corgi').style.setProperty('--p',r.toFixed(4));
