@@ -708,8 +708,11 @@ const slot=(p,k)=>k==='rev'?REV:p[k];
 const lk=a=>a[3]?`<a href="${esc(a[3])}" target="_blank" rel="noopener">${esc(a[0])}</a>`:esc(a[0]);
 function clock(base,mins){const[h,m]=base.split(':').map(Number);const t=h*60+m+mins,H=Math.floor(t/60)%24,M=t%60;return `${(H%12)||12}:${String(M).padStart(2,'0')} ${H<12?'am':'pm'}`}
 const okUrl=u=>/^https?:\/\/\S+$/i.test((u||'').trim())?u.trim():'';
-function extra(d){const k=tk(d),dw=d.getDay();return [...(S.ct[k]||[]).map(c=>({...c,cu:'c'})),...S.rt.filter(r=>Array.isArray(r.days)&&r.days.includes(dw)&&k>=r.from&&(!r.to||k<=r.to)).map(r=>({...r,cu:'r'}))]}
-function plan(d){if(tk(d)<S.start)return [];const p=phase(week(d)),dw=d.getDay(),base=(dw===0||dw===6)?S.wet:S.wkt;let t=0;const ov=S.ov[tk(d)]||{},out=[];(TPL()?DAYS[dw]:[]).forEach(([k,n],i)=>{const x=ov[i]||{};if(x.hide)return;const sl=slot(p,k),o={i:String(i),t:x.t||sl[0],m:x.t?(x.m||''):sl[1],k:x.k&&C[x.k]?x.k:sl[2],u:x.t?x.u:sl[3],n:x.n||n,at:clock(base,t)};t+=o.n*30;out.push(o)});
+function extra(d){const k=tk(d),dw=d.getDay();return [...(S.ct[k]||[]).map(c=>({...c,cu:'c'})),...S.rt.filter(r=>!(window.FD_PWA&&r.cid)&&Array.isArray(r.days)&&r.days.includes(dw)&&k>=r.from&&(!r.to||k<=r.to)).map(r=>({...r,cu:'r'}))]}
+const wks=c=>{const m=String(c.when||'').match(/(\d+)(?:\D+(\d+))?/);return m?[+m[1],+(m[2]||m[1])]:null};
+const inWk=(c,w)=>{const r=wks(c);return!r||w>=r[0]&&w<=r[1]};
+function plan(d){if(tk(d)<S.start)return [];const p=phase(week(d)),dw=d.getDay(),base=(dw===0||dw===6)?S.wet:S.wkt;let t=0;const ov=S.ov[tk(d)]||{},out=[];if(window.FD_PWA){const w=week(d);courses().filter(c=>inWk(c,w)).forEach(c=>{const i='L'+c.key,x=ov[i]||{};if(x.hide)return;const o={i,t:x.t||c.n,m:x.t?(x.m||''):(c.why||tyN(c)),k:x.k&&C[x.k]?x.k:(C[c.k]?c.k:'learn'),u:x.t?x.u:okUrl(c.u),n:x.n||1,at:clock(base,t)};t+=o.n*30;out.push(o)})}
+else (TPL()?DAYS[dw]:[]).forEach(([k,n],i)=>{const x=ov[i]||{};if(x.hide)return;const sl=slot(p,k),o={i:String(i),t:x.t||sl[0],m:x.t?(x.m||''):sl[1],k:x.k&&C[x.k]?x.k:sl[2],u:x.t?x.u:sl[3],n:x.n||n,at:clock(base,t)};t+=o.n*30;out.push(o)});
 extra(d).forEach(c=>{const n=Math.max(1,Math.min(8,+c.n||1));out.push({i:c.cu+c.id,t:String(c.t),m:c.m||'Added by you',k:C[c.k]?c.k:'build',u:okUrl(c.u),n,at:clock(base,t),cu:c.cu,id:c.id});t+=n*30});
 return out}
 function prog(d){const day=tk(d),pl=plan(d).filter(o=>!o.x),dn=S.done[day]||{};const goal=pl.reduce((a,o)=>a+o.n,0),got=pl.reduce((a,o)=>a+(dn[o.i]?o.n:Math.min(o.n,S.tp[day+'|'+o.i]||0)),0);return{goal,got,tasks:pl.length,done:pl.filter(o=>dn[o.i]).length}}
@@ -739,16 +742,16 @@ document.querySelectorAll('.subnav').forEach(n=>n.onclick=e=>{const a=e.target.c
 /* today */
 const dots=(n,g)=>`<span class="pd">${Array.from({length:n},(_,i)=>`<i class="${i<g?'f':''}"></i>`).join('')}</span>`;
 function taskRow(o,day,live){const dn=!!(S.done[day]||{})[o.i],got=Math.min(o.n,S.tp[day+'|'+o.i]||0),isc=live&&cur===o.i;
-return `<div class="row ${dn?'done':''} ${isc?'cur':''} ${o.x?'opt':''}"><input type="checkbox" class="ck" data-d="${o.i}" data-day="${day}" ${dn?'checked':''} aria-label="Mark done: ${esc(o.t)}"><div><div class="tt"><span class="dot" style="background:${BC[o.k]||'#999'}"></span>${o.u?`<a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.t)}</a>`:esc(o.t)}</div><div class="tm"><span>${o.at}</span>${dots(o.n,dn?o.n:got)}<span>${dn?'Done':got+' of '+o.n+' sessions'} · ${fm(o.n*S.set.f)}</span></div>${isc?`<div class="desc">${esc(o.m)}</div>`:''}</div><div class="tb">${live&&!dn?`<button class="play ${isc?'stop':''}" data-f="${o.i}" aria-label="${isc?'Stop focusing on':'Start focusing on'} ${esc(o.t)}">${isc?'Stop':'Start'}</button>`:''}<button class="rm ed" data-ed="${o.i}" data-day="${day}" aria-label="Edit ${esc(o.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div></div>`}
+return `<div class="row ${dn?'done':''} ${isc?'cur':''} ${o.x?'opt':''}"><input type="checkbox" class="ck" data-d="${o.i}" data-day="${day}" ${dn?'checked':''} aria-label="Mark done: ${esc(o.t)}"><div><div class="tt"><span class="dot" style="background:${BC[o.k]||'#999'}"></span>${o.u?`<a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.t)}</a>`:esc(o.t)}</div><div class="tm"><span>${o.at}</span>${dots(o.n,dn?o.n:got)}<span>${dn?'Done':got+' of '+o.n+(o.n===1?' session':' sessions')} · ${fm(o.n*S.set.f)}</span></div>${isc?`<div class="desc">${esc(o.m)}</div>`:''}</div><div class="tb">${live&&!dn?`<button class="play ${isc?'stop':''}" data-f="${o.i}" aria-label="${isc?'Stop focusing on':'Start focusing on'} ${esc(o.t)}">${isc?'Stop':'Start'}</button>`:''}<button class="rm ed" data-ed="${o.i}" data-day="${day}" aria-label="Edit ${esc(o.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div></div>`}
 function renderToday(){
 const d=new Date(),day=tk(d),w=week(d),pl=plan(d),g=prog(d),dn=S.done[day]||{};
-$('fdate').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+(TPL()&&w>=1&&w<=TPLN.weeks?` · Week ${w} of ${TPLN.weeks}`:'');
+$('fdate').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 if(cur!==null&&!pl.some(o=>o.i===cur))cur=null;
 $('today').innerHTML=pl.map(o=>{const isd=!!dn[o.i],got=Math.min(o.n,S.tp[day+'|'+o.i]||0),on=cur===o.i;return `<div class="trow ${on?'on':''} ${isd?'dn':''}"><input type="checkbox" class="ck" data-d="${o.i}" data-day="${day}" ${isd?'checked':''} aria-label="Mark done: ${esc(o.t)}"><button class="tsel" data-f="${o.i}" aria-pressed="${on}"><b>${esc(o.t)}</b><span><span class="dot" style="background:${BC[o.k]||'#999'}"></span>${o.at} · ${est(o.n)} ${dots(o.n,isd?o.n:got)}${on?' <em class="ftag">Focusing</em>':''}</span></button>${o.u?`<a class="sml lnk" href="${esc(o.u)}" target="_blank" rel="noopener" aria-label="Open ${esc(o.t)}">↗</a>`:'<span></span>'}<button class="rm ed" data-ed="${o.i}" data-day="${day}" aria-label="Edit ${esc(o.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`}).join('')||(day<S.start?`<p class="small">Your plan starts ${esc(pd(S.start).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}.</p>`:'<p class="small">Nothing planned today. Add a task if you like.</p>');
 const sl=pl.find(o=>o.i===cur);
 $('on').textContent=mode==='f'?(sl?sl.t:'Choose a task'):mode==='s'?'Short break':'Long break';$('on').classList.toggle('none',mode==='f'&&!sl);
 $('dayline').textContent=g.goal&&g.got>=g.goal?`Day complete · ${streak()} day streak`:`${g.got} of ${g.goal} sessions today · ${fm((g.goal-g.got)*S.set.f)} of focus left`;
-const sg=sl?Math.min(sl.n,S.tp[day+'|'+sl.i]||0):0;$('fses').textContent=mode==='f'&&sl?(dn[sl.i]||sg>=sl.n?`All ${sl.n} sessions done`:`Session ${sg+1} of ${sl.n}`):'';
+const sg=sl?Math.min(sl.n,S.tp[day+'|'+sl.i]||0):0;$('fses').textContent=mode==='f'&&sl?(dn[sl.i]||sg>=sl.n?(sl.n===1?'Session done':`All ${sl.n} sessions done`):`Session ${sg+1} of ${sl.n}`):'';
 }
 $('on').onclick=()=>{if(run&&mode==='f')return;$('tasksec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 
@@ -883,7 +886,7 @@ if(days.length)S.rt.push({...o,days,from:d,to:$('tt_to').value||''});else(S.ct[d
 save();closeD($('taskd'));all();toast(days.length?'Repeating task added':'Task added')};
 let cedit=null;
 const syncPr=()=>{$('cc_pro').textContent=$('cc_pr').value+'%';$('cc_pr').style.setProperty('--v',$('cc_pr').value+'%')};$('cc_pr').oninput=syncPr;
-function crsMode(ed){$('cdh').textContent=ed?'Edit':'Add to your learning list';$('cc_sub').textContent=ed?'Save':'Add';$('cc_sch').hidden=!!ed;$('cc_rm').hidden=!ed}
+function crsMode(ed){$('cdh').textContent=ed?'Edit':'Add to your learning list';$('cc_sub').textContent=ed?'Save':'Add';$('cc_sch').hidden=!!ed||!!window.FD_PWA;$('cc_rm').hidden=!ed}
 function openCourse(key){const c=courses().find(x=>x.key===key);if(!c)return;cedit=key;$('crsf').reset();crsMode(1);$('cc_t').value=TY[c.ty]?c.ty:'course';$('cc_n').value=c.n;$('cc_b').value=c.by||'';$('cc_u').value=okUrl(c.u);$('cc_k').value=C[c.k]?c.k:'build';$('cc_nc').hidden=true;$('cc_w').value=c.when||'';$('cc_y').value=c.why||'';const p=+S.cpr[key]||0;$('cc_pr').value=p;syncPr();openD($('crsd'));$('cc_n').focus()}
 $('addc').onclick=()=>{cedit=null;$('crsf').reset();crsMode(0);$('cc_t').value='course';syncPr();$('cc_f').value=tk(new Date());$('cc_k').value=C.de?'de':Object.keys(C)[0];$('cc_nc').hidden=true;openD($('crsd'));$('cc_n').focus()};
 $('crsf').onsubmit=e=>{e.preventDefault();const n=$('cc_n').value.trim();if(!n)return;const k=catFrom('cc');if(!k)return;const ty=$('cc_t').value;if(cedit){const f={ty,n,by:$('cc_b').value.trim(),u:okUrl($('cc_u').value),k,when:$('cc_w').value.trim(),why:$('cc_y').value.trim()};if(cedit[0]==='u'){const it=S.cc.find(c=>'u'+c.id===cedit);if(it){Object.assign(it,f);S.rt.filter(r=>r.cid===it.id).forEach(r=>{r.t=n;r.u=f.u;r.k=k})}}else S.cov[cedit]=f;S.cpr[cedit]=+$('cc_pr').value;cedit=null;save();closeD($('crsd'));all();toast(TY[ty]+' updated');return}const id=Date.now(),days=picked('cc_days'),u=okUrl($('cc_u').value);
@@ -945,6 +948,7 @@ $('thm').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 applyTheme();
 $('cc_rm').onclick=()=>{const k=cedit;cedit=null;closeD($('crsd'));if(k)rmItem(k)};
+if(window.FD_PWA){const l=$('cc_w').parentNode;l.firstChild.textContent='Weeks, optional';$('cc_w').placeholder='e.g. Weeks 1 to 4. Blank means every day'}
 init();go();
 if(PWA)pwaStatus();
 if(PWA&&FIRST&&!S.onb){$('ob_s').value=tk(new Date());openD($('obd'))}
