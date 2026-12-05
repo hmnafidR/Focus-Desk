@@ -62,7 +62,7 @@ because it counts from a saved end time rather than ticking in the background.
 
 There is no account, no server and no analytics. Everything is saved in your browser's local storage on your device.
 Clearing your browser data deletes it, so use **Settings → Backup** now and then. The app only loads two things from the
-internet: the Plus Jakarta Sans font from Google Fonts, and the lottie-web animation library from cdnjs. Both are cached for offline use.
+internet: the Inter font from Google Fonts, and the lottie-web animation library from cdnjs. Both are cached for offline use.
 
 ## How it was built
 
@@ -120,5 +120,5 @@ Service workers only run on `localhost` or HTTPS.
 
 - Corgi animation by Hùng Hoàng on LottieFiles, used under the Lottie Simple License.
 - [lottie-web](https://github.com/airbnb/lottie-web) by Airbnb (MIT).
-- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (SIL Open Font License).
+- [Inter](https://fonts.google.com/specimen/Inter) (SIL Open Font License).
 - Visual direction inspired by soft, warm "daily productivity" mobile concepts on Dribbble.
