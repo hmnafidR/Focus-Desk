@@ -86,7 +86,7 @@ Priority: **P0** = needed for the core experience · **P1** = important · **P2*
 | P2 | Each task has a name, start time, number of sessions, category and optional link | P0 | ✅ |
 | P3 | Add a task as "Own task" or "From a course"; choosing a course fills in its name, link and category | P1 | ✅ |
 | P4 | Edit or delete a task for one day only, with undo | P1 | ✅ |
-| P5 | Week view of the plan; roadmap view of phases when the template is on | P1 | ✅ |
+| P5 | ~~Separate Plan tab (week and roadmap views)~~ Removed: the app keeps three tabs (Today, Progress, Learn); the day's plan lives on Today and the calendar on Progress | — | Removed |
 | P6 | Duration estimate including breaks ("1 h 40 m of focus left") | P2 | ✅ |
 | P7 | Nothing is scheduled before the plan start date | P0 | ✅ |
 

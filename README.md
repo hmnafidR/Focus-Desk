@@ -22,6 +22,7 @@ fit for anyone who finds busy productivity tools distracting.
 ## Features
 
 **Today**
+- One-off and repeating tasks, added with **+ Add**. Pick an item from your learning list and its name, link and category fill in.
 - Pomodoro timer with Focus, Short break and Long break modes (25 / 5 / 15 minutes by default, all adjustable).
 - Cycle dots that count down to the next long break, and a running total of focus time left today.
 - Today's task list. Each task shows its start time, number of sessions and a link to its course if it has one.
@@ -33,10 +34,6 @@ fit for anyone who finds busy productivity tools distracting.
 - Day streak, best streak and completed days.
 - A month calendar that marks full and partial days. Tap a day to see or add its tasks.
 - A learning tracker. Drag courses, books and videos to set priority, and drag a slider to set how far through each one you are.
-
-**Plan**
-- A week view of every planned task, plus a roadmap view when the built-in template is on.
-- One-off and repeating tasks. Pick a course when adding a task and its name, link and category fill in automatically.
 
 **Learn**
 - Your learning list: courses, books, videos, articles or anything else, each with a type, author or teacher, link and progress.
